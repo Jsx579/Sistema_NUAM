@@ -1,0 +1,650 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Editar Calificaciones - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM" height="40" class="me-2">
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                {% if user.is_authenticated %}
+                    <span class="navbar-text me-3 text-white">
+                        <i class="bi bi-person-circle"></i> {{ user.nombre|default:user.email }}
+                    </span>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="container mt-4">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h1 class="display-6 fw-bold text-primary mb-2">
+                    <i class="bi bi-pencil-square"></i> Editar Calificaciones
+                </h1>
+                <p class="text-muted mb-0">Seleccione una calificación para modificar sus datos y factores</p>
+            </div>
+            <div class="col-auto d-flex gap-2">
+                <div class="view-toggle">
+                    <button class="btn btn-sm active" id="cardViewBtn" onclick="switchView('card')">
+                        <i class="bi bi-grid-3x3-gap"></i> Cards
+                    </button>
+                    <button class="btn btn-sm" id="tableViewBtn" onclick="switchView('table')">
+                        <i class="bi bi-table"></i> Tabla
+                    </button>
+                </div>
+                <a href="{% url 'Bienvenida' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        {% if calificaciones %}
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number">{{ total_registros }}</div>
+                    <div class="stats-label">
+                        <i class="bi bi-file-earmark-text"></i> Total Calificaciones
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card success">
+                    <div class="stats-number">{{ stats.completas|default:0 }}</div>
+                    <div class="stats-label">
+                        <i class="bi bi-check-circle"></i> Completas
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card warning">
+                    <div class="stats-number">{{ stats.pendientes|default:0 }}</div>
+                    <div class="stats-label">
+                        <i class="bi bi-clock"></i> Pendientes
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card info">
+                    <div class="stats-number">{{ stats.rechazadas|default:0 }}</div>
+                    <div class="stats-label">
+                        <i class="bi bi-x-circle"></i> Rechazadas
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Búsqueda y Filtros -->
+    <div class="container mb-4">
+        <div class="search-box">
+            <form method="get" id="filterForm">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-search"></i> Buscar
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" class="form-control border-start-0" name="q" 
+                                   placeholder="Instrumento, descripción, ejercicio..." 
+                                   value="{{ request.GET.q }}"
+                                   id="searchInput">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-graph-up"></i> Mercado
+                        </label>
+                        <select class="form-select" name="mercado" id="mercadoFilter">
+                            <option value="">Todos</option>
+                            <option value="RV" {% if request.GET.mercado == 'RV' %}selected{% endif %}>Renta Variable</option>
+                            <option value="RF" {% if request.GET.mercado == 'RF' %}selected{% endif %}>Renta Fija</option>
+                            <option value="OT" {% if request.GET.mercado == 'OT' %}selected{% endif %}>Otros</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-flag"></i> Estado
+                        </label>
+                        <select class="form-select" name="estado" id="estadoFilter">
+                            <option value="">Todos</option>
+                            <option value="Pendiente" {% if request.GET.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                            <option value="Completa" {% if request.GET.estado == 'Completa' %}selected{% endif %}>Completa</option>
+                            <option value="Rechazada" {% if request.GET.estado == 'Rechazada' %}selected{% endif %}>Rechazada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-calendar"></i> Ejercicio
+                        </label>
+                        <input type="number" class="form-control" name="ejercicio" 
+                               placeholder="2024" value="{{ request.GET.ejercicio }}"
+                               id="ejercicioFilter">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100 action-btn">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filtros Activos -->
+                {% if request.GET.q or request.GET.mercado or request.GET.estado or request.GET.ejercicio %}
+                <div class="mt-3 d-flex align-items-center flex-wrap">
+                    <span class="text-muted me-2 small">Filtros activos:</span>
+                    {% if request.GET.q %}
+                        <span class="filter-badge">
+                            <i class="bi bi-search"></i> "{{ request.GET.q }}"
+                            <a href="?{% if request.GET.mercado %}mercado={{ request.GET.mercado }}&{% endif %}{% if request.GET.estado %}estado={{ request.GET.estado }}&{% endif %}{% if request.GET.ejercicio %}ejercicio={{ request.GET.ejercicio }}{% endif %}" 
+                               class="text-white text-decoration-none ms-1">×</a>
+                        </span>
+                    {% endif %}
+                    {% if request.GET.mercado %}
+                        <span class="filter-badge">
+                            <i class="bi bi-graph-up"></i> {{ request.GET.mercado }}
+                            <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.estado %}estado={{ request.GET.estado }}&{% endif %}{% if request.GET.ejercicio %}ejercicio={{ request.GET.ejercicio }}{% endif %}" 
+                               class="text-white text-decoration-none ms-1">×</a>
+                        </span>
+                    {% endif %}
+                    {% if request.GET.estado %}
+                        <span class="filter-badge">
+                            <i class="bi bi-flag"></i> {{ request.GET.estado }}
+                            <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.mercado %}mercado={{ request.GET.mercado }}&{% endif %}{% if request.GET.ejercicio %}ejercicio={{ request.GET.ejercicio }}{% endif %}" 
+                               class="text-white text-decoration-none ms-1">×</a>
+                        </span>
+                    {% endif %}
+                    {% if request.GET.ejercicio %}
+                        <span class="filter-badge">
+                            <i class="bi bi-calendar"></i> {{ request.GET.ejercicio }}
+                            <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.mercado %}mercado={{ request.GET.mercado }}&{% endif %}{% if request.GET.estado %}estado={{ request.GET.estado }}{% endif %}" 
+                               class="text-white text-decoration-none ms-1">×</a>
+                        </span>
+                    {% endif %}
+                    <a href="{% url 'ModificarClasificaciones' %}" class="btn btn-sm btn-outline-secondary ms-2">
+                        <i class="bi bi-x-circle"></i> Limpiar todos
+                    </a>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    {% if calificaciones %}
+    <div class="container mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-gradient bg-gradient-header">
+                <h6 class="mb-0 text-white fw-semibold">
+                    <i class="bi bi-lightning-charge"></i> Acciones Rápidas
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-file-earmark-text"></i> Seleccionar Calificación
+                        </label>
+                        <select class="form-select form-select-lg" id="calificacionSelect">
+                            <option value="">-- Seleccione una calificación --</option>
+                            {% for cal in calificaciones %}
+                            <option value="{{ cal.pk }}" 
+                                    data-estado="{{ cal.estado }}"
+                                    data-instrumento="{{ cal.instrumento }}"
+                                    data-ejercicio="{{ cal.ejercicio }}">
+                                #{{ cal.pk }} - {{ cal.instrumento }} ({{ cal.ejercicio }}) - {{ cal.estado }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Seleccione una calificación para realizar acciones</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-gear"></i> Acciones Disponibles
+                        </label>
+                        <div class="d-grid gap-2">
+                            <button onclick="verDetalleRapido()" class="btn btn-info text-white" id="btnVerDetalle" disabled>
+                                <i class="bi bi-eye"></i> Ver Detalle
+                            </button>
+                            <div class="btn-group" role="group">
+                                <button onclick="editarInformacionRapido()" class="btn btn-warning" id="btnEditarInfo" disabled>
+                                    <i class="bi bi-pencil"></i> Editar Información
+                                </button>
+                                <button onclick="editarFactoresRapido()" class="btn btn-primary" id="btnEditarFactores" disabled>
+                                    <i class="bi bi-calculator"></i> Editar Factores
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Información de la calificación seleccionada -->
+                <div id="infoCalificacion" class="mt-3 p-3 bg-light rounded info-calificacion-hidden">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <small class="text-muted">Instrumento:</small>
+                            <div class="fw-bold" id="infoInstrumento">-</div>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">Ejercicio:</small>
+                            <div class="fw-bold" id="infoEjercicio">-</div>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">Estado:</small>
+                            <div class="fw-bold" id="infoEstado">-</div>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">Acciones:</small>
+                            <div class="fw-bold" id="infoAcciones">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Lista de Calificaciones -->
+    <div class="container mb-5">
+        {% if calificaciones %}
+            <!-- Vista de Cards -->
+            <div class="card-view active">
+                <div class="row g-4">
+                {% for calificacion in calificaciones %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card calificacion-card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <!-- Header de la Card -->
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="card-title fw-bold text-primary mb-1">
+                                        {{ calificacion.instrumento }}
+                                    </h5>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar"></i> {{ calificacion.ejercicio }}
+                                    </small>
+                                </div>
+                                <div>
+                                    {% if calificacion.estado == 'Pendiente' %}
+                                        <span class="badge bg-warning text-dark status-badge">
+                                            <i class="bi bi-clock"></i> Pendiente
+                                        </span>
+                                    {% elif calificacion.estado == 'Completa' %}
+                                        <span class="badge bg-success status-badge">
+                                            <i class="bi bi-check-circle"></i> Completa
+                                        </span>
+                                    {% elif calificacion.estado == 'Rechazada' %}
+                                        <span class="badge bg-danger status-badge">
+                                            <i class="bi bi-x-circle"></i> Rechazada
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-secondary status-badge">{{ calificacion.estado }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Información -->
+                            <div class="mb-3">
+                                <div class="row g-2 small">
+                                    <div class="col-6">
+                                        <span class="text-muted">Mercado:</span>
+                                        <div class="fw-semibold">{{ calificacion.get_mercado_display }}</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-muted">Fecha Pago:</span>
+                                        <div class="fw-semibold">{{ calificacion.fecha_pago|date:"d/m/Y" }}</div>
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <span class="text-muted">Descripción:</span>
+                                        <div class="fw-semibold">{{ calificacion.descripcion|truncatewords:8 }}</div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <span class="text-muted">Secuencia:</span>
+                                        <div class="fw-semibold">{{ calificacion.secuencia|default:"-" }}</div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <span class="text-muted">Creado:</span>
+                                        <div class="fw-semibold">{{ calificacion.fecha_creacion|date:"d/m/Y" }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Acciones -->
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'calificacion_detalle' calificacion.pk %}" 
+                                   class="btn btn-info btn-sm text-white btn-accion-detalle"
+                                   data-calificacion-id="{{ calificacion.pk }}"
+                                   data-action="ver-detalle"
+                                   title="Ver información completa de la calificación">
+                                    <i class="bi bi-eye"></i> Ver Detalle
+                                </a>
+                                {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+                                    <a href="{% url 'calificacion_editar' calificacion.pk %}" 
+                                       class="btn btn-warning btn-sm btn-accion-editar"
+                                       data-calificacion-id="{{ calificacion.pk }}"
+                                       data-action="editar-info"
+                                       title="Editar información básica de la calificación">
+                                        <i class="bi bi-pencil"></i> Editar Información
+                                    </a>
+                                    <a href="{% url 'calificacion_editar_paso2' calificacion.pk %}" 
+                                       class="btn btn-primary btn-sm btn-accion-factores"
+                                       data-calificacion-id="{{ calificacion.pk }}"
+                                       data-action="editar-factores"
+                                       title="Editar factores tributarios de la calificación">
+                                        <i class="bi bi-calculator"></i> Editar Factores
+                                    </a>
+                                    <a href="{% url 'calificacion_editar_factores_f8_f13' calificacion.pk %}" 
+                                       class="btn btn-success btn-sm btn-accion-factores-f8-f13"
+                                       data-calificacion-id="{{ calificacion.pk }}"
+                                       data-action="editar-factores-f8-f13"
+                                       title="Editar factores F8-F13 (Montos y REX)">
+                                        <i class="bi bi-currency-dollar"></i> Editar F8-F13
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-secondary btn-sm" disabled
+                                            title="Esta calificación no puede ser editada porque está {{ calificacion.estado }}">
+                                        <i class="bi bi-lock"></i> No Editable
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light text-muted small">
+                            <i class="bi bi-person"></i> {{ calificacion.usuario_creador.nombre|default:"Sistema" }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                </div>
+            </div>
+
+            <!-- Vista de Tabla -->
+            <div class="table-view">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="fw-semibold">Instrumento</th>
+                                        <th class="fw-semibold">Ejercicio</th>
+                                        <th class="fw-semibold">Mercado</th>
+                                        <th class="fw-semibold">Estado</th>
+                                        <th class="fw-semibold">Fecha Pago</th>
+                                        <th class="fw-semibold">Creado Por</th>
+                                        <th class="fw-semibold text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for calificacion in calificaciones %}
+                                    <tr>
+                                        <td class="fw-semibold text-primary">{{ calificacion.instrumento }}</td>
+                                        <td>{{ calificacion.ejercicio }}</td>
+                                        <td>
+                                            <span class="badge bg-light text-dark">
+                                                {{ calificacion.get_mercado_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if calificacion.estado == 'Pendiente' %}
+                                                <span class="badge bg-warning text-dark">
+                                                    <i class="bi bi-clock"></i> Pendiente
+                                                </span>
+                                            {% elif calificacion.estado == 'Completa' %}
+                                                <span class="badge bg-success">
+                                                    <i class="bi bi-check-circle"></i> Completa
+                                                </span>
+                                            {% elif calificacion.estado == 'Rechazada' %}
+                                                <span class="badge bg-danger">
+                                                    <i class="bi bi-x-circle"></i> Rechazada
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">{{ calificacion.estado }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ calificacion.fecha_pago|date:"d/m/Y" }}</td>
+                                        <td class="small text-muted">
+                                            <i class="bi bi-person"></i> {{ calificacion.usuario_creador.nombre|default:"Sistema" }}
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{% url 'calificacion_detalle' calificacion.pk %}" 
+                                                   class="btn btn-outline-info btn-accion-detalle" 
+                                                   data-calificacion-id="{{ calificacion.pk }}"
+                                                   data-action="ver-detalle"
+                                                   title="Ver Detalle">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+                                                    <a href="{% url 'calificacion_editar' calificacion.pk %}" 
+                                                       class="btn btn-outline-warning btn-accion-editar" 
+                                                       data-calificacion-id="{{ calificacion.pk }}"
+                                                       data-action="editar-info"
+                                                       title="Editar Información">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    <a href="{% url 'calificacion_editar_paso2' calificacion.pk %}" 
+                                                       class="btn btn-outline-primary btn-accion-factores" 
+                                                       data-calificacion-id="{{ calificacion.pk }}"
+                                                       data-action="editar-factores"
+                                                       title="Editar Factores">
+                                                        <i class="bi bi-calculator"></i>
+                                                    </a>
+                                                    <a href="{% url 'calificacion_editar_factores_f8_f13' calificacion.pk %}" 
+                                                       class="btn btn-outline-success btn-accion-factores-f8-f13" 
+                                                       data-calificacion-id="{{ calificacion.pk }}"
+                                                       data-action="editar-factores-f8-f13"
+                                                       title="Editar F8-F13">
+                                                        <i class="bi bi-currency-dollar"></i>
+                                                    </a>
+                                                {% else %}
+                                                    <button class="btn btn-outline-secondary" disabled title="No Editable">
+                                                        <i class="bi bi-lock"></i>
+                                                    </button>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            {% if calificaciones.has_other_pages %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {% if not calificaciones.has_previous %}disabled{% endif %}">
+                        <a class="page-link" href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}">«</a>
+                    </li>
+                    <li class="page-item {% if not calificaciones.has_previous %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ calificaciones.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}">‹</a>
+                    </li>
+                    <li class="page-item active">
+                        <span class="page-link">{{ calificaciones.number }}</span>
+                    </li>
+                    <li class="page-item {% if not calificaciones.has_next %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ calificaciones.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}">›</a>
+                    </li>
+                    <li class="page-item {% if not calificaciones.has_next %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ calificaciones.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}">»</a>
+                    </li>
+                </ul>
+                <p class="text-center text-muted small">
+                    Mostrando {{ calificaciones.start_index }} - {{ calificaciones.end_index }} de {{ total_registros }} registros
+                </p>
+            </nav>
+            {% endif %}
+
+        {% else %}
+            <!-- Estado Vacío -->
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    {% if request.GET.q or request.GET.mercado or request.GET.estado or request.GET.ejercicio %}
+                        <i class="bi bi-search"></i>
+                    {% else %}
+                        <i class="bi bi-inbox"></i>
+                    {% endif %}
+                </div>
+                <h4 class="text-muted mb-3">
+                    {% if request.GET.q or request.GET.mercado or request.GET.estado or request.GET.ejercicio %}
+                        No se encontraron resultados
+                    {% else %}
+                        No hay calificaciones disponibles
+                    {% endif %}
+                </h4>
+                <p class="text-muted mb-4">
+                    {% if request.GET.q or request.GET.mercado or request.GET.estado or request.GET.ejercicio %}
+                        Intenta ajustar los filtros de búsqueda para encontrar lo que necesitas.
+                    {% else %}
+                        Aún no hay calificaciones registradas en el sistema. Comienza creando una nueva.
+                    {% endif %}
+                </p>
+                <div class="d-flex gap-2 justify-content-center">
+                    {% if request.GET.q or request.GET.mercado or request.GET.estado or request.GET.ejercicio %}
+                        <a href="{% url 'ModificarClasificaciones' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-x-circle"></i> Limpiar Filtros
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'calificacion_crear_paso1' %}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Crear Nueva Calificación
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+56223993000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Prototipo/js/modificarClasificaciones.js' %}"></script>
+    
+    <!-- JavaScript para Acciones Rápidas -->
+    <script>
+        // Variables globales
+        let calificacionSeleccionada = null;
+        
+        // Cuando se selecciona una calificación
+        document.getElementById('calificacionSelect').addEventListener('change', function() {
+            const select = this;
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (select.value) {
+                calificacionSeleccionada = {
+                    id: select.value,
+                    estado: selectedOption.dataset.estado,
+                    instrumento: selectedOption.dataset.instrumento,
+                    ejercicio: selectedOption.dataset.ejercicio
+                };
+                
+                // Mostrar información
+                document.getElementById('infoCalificacion').style.display = 'block';
+                document.getElementById('infoInstrumento').textContent = calificacionSeleccionada.instrumento;
+                document.getElementById('infoEjercicio').textContent = calificacionSeleccionada.ejercicio;
+                document.getElementById('infoEstado').textContent = calificacionSeleccionada.estado;
+                
+                // Habilitar botones
+                document.getElementById('btnVerDetalle').disabled = false;
+                
+                // Habilitar botones de edición solo si está Pendiente o Rechazada
+                const puedeEditar = calificacionSeleccionada.estado === 'Pendiente' || 
+                                   calificacionSeleccionada.estado === 'Rechazada';
+                
+                document.getElementById('btnEditarInfo').disabled = !puedeEditar;
+                document.getElementById('btnEditarFactores').disabled = !puedeEditar;
+                
+                // Actualizar info de acciones
+                if (puedeEditar) {
+                    document.getElementById('infoAcciones').innerHTML = 
+                        '<span class="badge bg-success">Editable</span>';
+                } else {
+                    document.getElementById('infoAcciones').innerHTML = 
+                        '<span class="badge bg-secondary">Solo lectura</span>';
+                }
+                
+                console.log('✅ Calificación seleccionada:', calificacionSeleccionada);
+            } else {
+                // Resetear
+                calificacionSeleccionada = null;
+                document.getElementById('infoCalificacion').style.display = 'none';
+                document.getElementById('btnVerDetalle').disabled = true;
+                document.getElementById('btnEditarInfo').disabled = true;
+                document.getElementById('btnEditarFactores').disabled = true;
+            }
+        });
+        
+        // Funciones para los botones
+        function verDetalleRapido() {
+            if (calificacionSeleccionada) {
+                console.log('👁️ Ver detalle de:', calificacionSeleccionada.id);
+                window.location.href = `/calificacion/detalle/${calificacionSeleccionada.id}/`;
+            }
+        }
+        
+        function editarInformacionRapido() {
+            if (calificacionSeleccionada) {
+                console.log('✏️ Editar información de:', calificacionSeleccionada.id);
+                window.location.href = `/calificacion/editar/${calificacionSeleccionada.id}/`;
+            }
+        }
+        
+        function editarFactoresRapido() {
+            if (calificacionSeleccionada) {
+                console.log('🧮 Editar factores de:', calificacionSeleccionada.id);
+                window.location.href = `/calificacion/editar/paso2/${calificacionSeleccionada.id}/`;
+            }
+        }
+        
+        console.log('✅ Acciones Rápidas inicializadas');
+    </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Ingresar Calificación - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'PanelCorredor' %}">NUAM</a>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="navbar-text me-3 text-white">
+                    <strong>{{ request.user.nombre }}</strong>
+                </span>
+                <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                    Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- DEBUG: Mostrar campos disponibles -->
+    {% comment %}
+    <div class="container mt-3">
+        <div class="alert alert-info">
+            <strong>DEBUG - Campos del formulario:</strong>
+            <ul>
+                {% for field in calificacion_form %}
+                    <li>{{ field.name }}: {{ field.label }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endcomment %}
+
+    <!-- Formulario Principal -->
+    <div class="container mt-4 mb-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    {% if es_edicion %}
+                        <i class="bi bi-pencil-square"></i> {{ titulo }}
+                    {% else %}
+                        <i class="bi bi-plus-circle"></i> Ingresar Calificación - Paso 1 de 2
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="calificacionForm">
+                    {% csrf_token %}
+
+                    <!-- Sección 1: Información Principal -->
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                        Información Principal
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Mercado -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Mercado <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.mercado }}
+                            {% if calificacion_form.mercado.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.mercado.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Instrumento -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Instrumento <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.instrumento }}
+                            {% if calificacion_form.instrumento.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.instrumento.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Descripción -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Descripción <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.descripcion }}
+                            {% if calificacion_form.descripcion.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.descripcion.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Sección 2: Datos del Evento -->
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                        Datos del Evento
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Fecha Pago -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Fecha Pago <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.fecha_pago }}
+                            {% if calificacion_form.fecha_pago.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.fecha_pago.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Secuencia -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Secuencia Evento <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.secuencia }}
+                            {% if calificacion_form.secuencia.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.secuencia.errors.0 }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Mayor a 10,000</small>
+                        </div>
+                        
+                        <!-- Dividendo -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Dividendo
+                            </label>
+                            {{ calificacion_form.dividendo }}
+                            {% if calificacion_form.dividendo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.dividendo.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Sección 3: Valores y Factores -->
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                        Valores y Factores
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Valor Histórico -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Valor Histórico
+                            </label>
+                            {{ calificacion_form.valor_historico }}
+                            {% if calificacion_form.valor_historico.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.valor_historico.errors.0 }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">8 decimales</small>
+                        </div>
+                        
+                        <!-- Factor de Actualización -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Factor de Actualización
+                            </label>
+                            {{ calificacion_form.factor_actualizacion }}
+                            {% if calificacion_form.factor_actualizacion.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.factor_actualizacion.errors.0 }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">8 decimales</small>
+                        </div>
+                        
+                        <!-- Año (Ejercicio) -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold">
+                                Año <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.ejercicio }}
+                            {% if calificacion_form.ejercicio.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.ejercicio.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- ISFUT -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold d-block">
+                                ISFUT
+                            </label>
+                            <div class="form-check mt-3">
+                                {{ calificacion_form.aplica_isfut }}
+                                <label for="{{ calificacion_form.aplica_isfut.id_for_label }}" class="form-check-label">
+                                    Aplicar ISFUT
+                                </label>
+                            </div>
+                            {% if calificacion_form.aplica_isfut.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.aplica_isfut.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Sección 4: Adicionales -->
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                        Información Adicional
+                    </h6>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Tipo de Sociedad -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                Tipo de Sociedad <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.tipo_sociedad }}
+                            {% if calificacion_form.tipo_sociedad.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.tipo_sociedad.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Origen -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                Origen <span class="text-danger">*</span>
+                            </label>
+                            {{ calificacion_form.origen }}
+                            {% if calificacion_form.origen.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.origen.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Observación -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">
+                                Observación / Comentario
+                            </label>
+                            {{ calificacion_form.observacion }}
+                            {% if calificacion_form.observacion.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ calificacion_form.observacion.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{% url 'PanelCorredor' %}" class="btn btn-outline-secondary btn-lg px-5">
+                            CANCELAR
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg px-5">
+                            INGRESAR
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        // Validación del formulario
+        document.getElementById('calificacionForm').addEventListener('submit', function(e) {
+            const secuencia = document.querySelector('input[name="secuencia"]');
+            
+            if (secuencia && parseInt(secuencia.value) <= 10000) {
+                e.preventDefault();
+                alert('⚠️ La secuencia debe ser mayor a 10,000');
+                secuencia.focus();
+                return false;
+            }
+        });
+
+        // Auto-dismiss alerts
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert-dismissible');
+            alerts.forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

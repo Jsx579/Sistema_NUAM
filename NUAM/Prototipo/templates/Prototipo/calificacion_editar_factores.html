@@ -1,0 +1,381 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+    <title>Editar Factores F8-F13 - NUAM</title>
+    <style>
+        .factor-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #dee2e6;
+        }
+        .factor-input {
+            transition: all 0.3s ease;
+        }
+        .factor-input:focus {
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            border-color: #0d6efd;
+        }
+        .sum-display {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0d6efd;
+        }
+        .factor-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .factor-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .progress-animated {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+                NUAM
+            </a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="d-flex align-items-center ms-auto">
+                    <span class="navbar-text me-3 text-white">
+                        <strong>{{ request.user.nombre }}</strong>
+                    </span>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Contenido Principal -->
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <!-- Header Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-pencil-square"></i> 
+                            Editar Factores F8-F13 - Calificación #{{ calificacion.id }}
+                        </h4>
+                        <div class="small mt-1">
+                            <strong>Instrumento:</strong> {{ calificacion.instrumento }} | 
+                            <strong>Ejercicio:</strong> {{ calificacion.ejercicio }} | 
+                            <strong>Estado:</strong> {{ calificacion.estado }}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <small class="text-muted">Mercado</small>
+                                <div class="fw-semibold">{{ calificacion.get_mercado_display }}</div>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Fecha Pago</small>
+                                <div class="fw-semibold">{{ calificacion.fecha_pago|date:"d-m-Y" }}</div>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Secuencia</small>
+                                <div class="fw-semibold">{{ calificacion.secuencia }}</div>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Descripción</small>
+                                <div class="fw-semibold">{{ calificacion.descripcion|truncatewords:3 }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Factores -->
+                <form method="post" id="factoresForm">
+                    {% csrf_token %}
+                    
+                    <!-- Sección de Factores F8-F13 -->
+                    <div class="factor-section">
+                        <h5 class="mb-4">
+                            <i class="bi bi-calculator"></i> 
+                            Factores Tributarios F8-F13
+                            <small class="text-muted">(Edición de Montos y REX)</small>
+                        </h5>
+                        
+                        <div class="row g-4">
+                            <!-- F8 - Monto -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f8_monto" class="form-label fw-bold text-primary">
+                                            <i class="bi bi-currency-dollar"></i> F8 - Monto
+                                        </label>
+                                        <input type="number" 
+                                               name="f8_monto" 
+                                               id="id_f8_monto"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f8_monto|default:'0.00000000' }}"
+                                               data-factor="f8">
+                                        <small class="text-muted">Factor 8 - Monto (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F9 - Monto -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f9_monto" class="form-label fw-bold text-primary">
+                                            <i class="bi bi-currency-dollar"></i> F9 - Monto
+                                        </label>
+                                        <input type="number" 
+                                               name="f9_monto" 
+                                               id="id_f9_monto"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f9_monto|default:'0.00000000' }}"
+                                               data-factor="f9">
+                                        <small class="text-muted">Factor 9 - Monto (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F10 - Monto -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f10_monto" class="form-label fw-bold text-primary">
+                                            <i class="bi bi-currency-dollar"></i> F10 - Monto
+                                        </label>
+                                        <input type="number" 
+                                               name="f10_monto" 
+                                               id="id_f10_monto"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f10_monto|default:'0.00000000' }}"
+                                               data-factor="f10">
+                                        <small class="text-muted">Factor 10 - Monto (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F11 - Monto -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f11_monto" class="form-label fw-bold text-primary">
+                                            <i class="bi bi-currency-dollar"></i> F11 - Monto
+                                        </label>
+                                        <input type="number" 
+                                               name="f11_monto" 
+                                               id="id_f11_monto"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f11_monto|default:'0.00000000' }}"
+                                               data-factor="f11">
+                                        <small class="text-muted">Factor 11 - Monto (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F12 - REX -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f12_rex" class="form-label fw-bold text-success">
+                                            <i class="bi bi-graph-up"></i> F12 - REX
+                                        </label>
+                                        <input type="number" 
+                                               name="f12_rex" 
+                                               id="id_f12_rex"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f12_rex|default:'0.00000000' }}"
+                                               data-factor="f12">
+                                        <small class="text-muted">Factor 12 - REX (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F13 - REX -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card factor-card h-100">
+                                    <div class="card-body">
+                                        <label for="id_f13_rex" class="form-label fw-bold text-success">
+                                            <i class="bi bi-graph-up"></i> F13 - REX
+                                        </label>
+                                        <input type="number" 
+                                               name="f13_rex" 
+                                               id="id_f13_rex"
+                                               class="form-control factor-input" 
+                                               step="0.00000001" 
+                                               placeholder="0.00000000"
+                                               value="{{ calificacion.f13_rex|default:'0.00000000' }}"
+                                               data-factor="f13">
+                                        <small class="text-muted">Factor 13 - REX (8 decimales)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Suma (se crea dinámicamente por JavaScript) -->
+                    
+                    <!-- Botones de Acción -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                        <a href="{% url 'ModificarClasificaciones' %}" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Volver
+                        </a>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-lg" onclick="resetForm()">
+                                <i class="bi bi-arrow-clockwise"></i> Restablecer
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg px-4" id="btnGuardar">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle"></i> 
+                        Los cambios se guardan automáticamente al enviar el formulario
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Prototipo/js/factorSum.min.js' %}"></script>
+    
+    <script>
+        // Funciones adicionales específicas para esta página
+        function resetForm() {
+            if (confirm('¿Está seguro de que desea restablecer todos los valores a cero?')) {
+                document.querySelectorAll('.factor-input').forEach(input => {
+                    input.value = '0.00000000';
+                });
+                
+                // Recalcular suma
+                if (window.FactorSumCalculator) {
+                    window.FactorSumCalculator.recalculate();
+                }
+                
+                // Mostrar mensaje
+                showToast('Valores restablecidos a cero', 'info');
+            }
+        }
+        
+        function showToast(message, type = 'info') {
+            // Crear toast dinámico
+            const toastContainer = document.createElement('div');
+            toastContainer.className = 'position-fixed top-0 end-0 p-3';
+            toastContainer.style.zIndex = '9999';
+            
+            toastContainer.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header">
+                        <i class="bi bi-info-circle text-${type} me-2"></i>
+                        <strong class="me-auto">Información</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(toastContainer);
+            
+            // Auto-remover después de 3 segundos
+            setTimeout(() => {
+                toastContainer.remove();
+            }, 3000);
+        }
+        
+        // Auto-dismiss alerts después de 5 segundos
+        setTimeout(function() {
+            document.querySelectorAll('.alert-dismissible').forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+        
+        // Validación adicional antes del envío
+        document.getElementById('factoresForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('btnGuardar');
+            
+            // Mostrar loading
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...';
+            submitBtn.disabled = true;
+            
+            // Validar que al menos un campo tenga valor
+            const inputs = document.querySelectorAll('.factor-input');
+            let hasValue = false;
+            
+            inputs.forEach(input => {
+                if (parseFloat(input.value) > 0) {
+                    hasValue = true;
+                }
+            });
+            
+            if (!hasValue) {
+                e.preventDefault();
+                alert('Debe ingresar al menos un valor mayor a cero en los factores F8-F13.');
+                
+                // Restaurar botón
+                submitBtn.innerHTML = '<i class="bi bi-save"></i> Guardar Cambios';
+                submitBtn.disabled = false;
+                
+                return false;
+            }
+            
+            console.log('✅ Formulario de factores F8-F13 enviado correctamente');
+        });
+        
+        console.log('📊 Página de edición de factores F8-F13 cargada');
+    </script>
+</body>
+</html>

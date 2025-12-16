@@ -1,0 +1,573 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>NUAM - Sistema de Gestión de Valores</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar Mejorado -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-lg sticky-top fixed-top">
+        <div class="container-fluid px-4">
+            <!-- Logo y Marca -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="45" class="me-2">
+                <span class="d-none d-md-inline">NUAM</span>
+            </a>
+            
+            <!-- Botón hamburguesa para móvil -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Menú de navegación principal -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'Bienvenida' %}">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ClasificacionesTributarias' %}">
+                            <i class="bi bi-list-columns"></i> Calificaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Reportes' %}">
+                            <i class="bi bi-bar-chart-line"></i> Reportes
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-plus-circle"></i> Acciones Rápidas
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'IngresoManualMonto' %}">
+                                    <i class="bi bi-currency-dollar text-warning"></i> Ingreso por Monto
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'CargaPorMonto' %}">
+                                    <i class="bi bi-file-earmark-spreadsheet text-success"></i> Carga Masiva
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'calificacion_crear_paso1' %}">
+                                    <i class="bi bi-file-earmark-plus text-danger"></i> Nueva Calificación
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- Buscador mejorado -->
+                <form class="d-flex me-3" role="search">
+                    <div class="input-group">
+                        <input class="form-control form-control-sm search-input-hero" type="search" placeholder="Buscar..." aria-label="Buscar">
+                        <button class="btn btn-light btn-sm" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Usuario y Autenticación -->
+                <div class="d-flex align-items-center gap-2">
+                    {% if user.is_authenticated %}
+                        <!-- Usuario logueado con dropdown -->
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle fs-5"></i>
+                                <span class="d-none d-lg-inline">{{ user.nombre|default:user.email|truncatechars:15 }}</span>
+                                {% if user.rol %}
+                                    <span class="badge bg-warning text-dark">{{ user.rol.nombre }}</span>
+                                {% endif %}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                                <li>
+                                    <div class="dropdown-header">
+                                        <strong>{{ user.nombre|default:user.email }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ user.email }}</small>
+                                    </div>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-person"></i> Mi Perfil
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-gear"></i> Configuración
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{% url 'CerrarSesion' %}" method="post" class="px-3">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm w-100">
+                                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <!-- Botones de inicio de sesión y registro -->
+                        <div class="dropdown">
+                            <button class="btn btn-light btn-sm dropdown-toggle" type="button" id="dropdownLogin" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownLogin">
+                                <li>
+                                    <h6 class="dropdown-header">Seleccione su rol</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'InicioSesion' %}">
+                                        <i class="bi bi-shield-check text-primary"></i> Administrador
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'InicioSesionCorredor' %}">
+                                        <i class="bi bi-briefcase text-success"></i> Corredor
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'InicioSesionAuditor' %}">
+                                        <i class="bi bi-eye text-info"></i> Auditor
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-center" href="{% url 'RegistroUsuario' %}">
+                                        <i class="bi bi-person-plus"></i> Registrarse
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Bienvenida -->
+    <div class="hero-section py-5 text-white position-relative" style="margin-top: 0;">
+        <div class="container position-relative hero-container">
+            <div class="row align-items-center py-5">
+                <div class="col-lg-7 animate-in">
+                    <!-- Título principal -->
+                    <h1 class="display-3 fw-bold mb-4">
+                        Bienvenido a <br>
+                        <span class="text-white">NUAM</span>
+                    </h1>
+                    
+                    <!-- Descripción -->
+                    <p class="lead mb-4 hero-description">
+                        Sistema integral de gestión para el mercado de valores latinoamericano. 
+                        Herramientas avanzadas para administración tributaria y operaciones financieras.
+                    </p>
+                    
+                    <!-- Usuario autenticado -->
+                    {% if user.is_authenticated %}
+                    <div class="alert alert-light border-0 shadow-sm" role="alert">
+                        <i class="bi bi-person-check-fill text-success"></i> 
+                        <strong>Sesión activa:</strong> {{ user.nombre|default:user.email }}
+                        {% if user.groups.all %}
+                            <span class="badge bg-primary ms-2">{{ user.groups.first.name }}</span>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <!-- Botones de acción -->
+                    <div class="d-flex gap-3">
+                        <a href="{% url 'InicioSesion' %}" class="btn btn-light btn-lg px-4">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </a>
+                        <a href="{% url 'RegistroUsuario' %}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-person-plus"></i> Registrarse
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Logo animado -->
+                <div class="col-lg-5 text-center animate-in hero-logo-container">
+                    <div class="position-relative">
+                        <img src="{% static 'Prototipo/img/nuam_HD.png' %}" alt="NUAM Logo" class="img-fluid hero-logo-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú de Navegación Rápida -->
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">
+                <span class="gradient-text">Menú de Navegación</span>
+            </h2>
+            <p class="text-muted fs-5">Seleccione una opción para acceder a las diferentes secciones del sistema</p>
+            <div class="d-inline-block mt-2">
+                <div class="hero-divider"></div>
+            </div>
+        </div>
+
+        <!-- Sección Calificaciones por Monto -->
+        <div class="section-group section-monto">
+            <h3 class="fw-bold text-warning mb-4">
+                <i class="bi bi-currency-dollar"></i> Calificaciones por Monto
+            </h3>
+            <div class="row g-4">
+                <!-- Card Ingreso Manual por Monto -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'IngresoManualMonto' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-warning bg-opacity-10 mx-auto">
+                                        <i class="bi bi-currency-dollar fs-1 text-warning"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Ingreso Manual por Monto</h5>
+                                <p class="card-text text-muted small">
+                                    Ingreso individual especificando monto
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Carga Masiva por Monto -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'CargaPorMonto' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-success bg-opacity-10 mx-auto">
+                                        <i class="bi bi-file-earmark-spreadsheet fs-1 text-success"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Carga Masiva por Monto</h5>
+                                <p class="card-text text-muted small">
+                                    Carga masiva desde archivo CSV con montos
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Calificaciones Detalle -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'ClasificacionesTributarias' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-info bg-opacity-10 mx-auto">
+                                        <i class="bi bi-list-columns fs-1 text-info"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Calificaciones Detalle</h5>
+                                <p class="card-text text-muted small">
+                                    Vista detallada de calificaciones tributarias
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Calificaciones por Factor -->
+        <div class="section-group section-factor">
+            <h3 class="fw-bold text-info mb-4">
+                <i class="bi bi-calculator"></i> Calificaciones por Factor
+            </h3>
+            <div class="row g-4">
+                <!-- Card Calificaciones Tributarias -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'Clasificacion' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-primary bg-opacity-10 mx-auto">
+                                        <i class="bi bi-file-earmark-bar-graph fs-1 text-primary"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Calificaciones Tributarias</h5>
+                                <p class="card-text text-muted small">
+                                    Gestión y consulta de calificaciones del mercado
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Cargar Archivo -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'CargaArchivo' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-success bg-opacity-10 mx-auto">
+                                        <i class="bi bi-cloud-upload fs-1 text-success"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Cargar Archivo</h5>
+                                <p class="card-text text-muted small">
+                                    Carga masiva de archivos X Factor
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Ingreso Calificaciones -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'calificacion_crear_paso1' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-danger bg-opacity-10 mx-auto">
+                                        <i class="bi bi-file-earmark-plus fs-1 text-danger"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Ingreso de Calificaciones</h5>
+                                <p class="card-text text-muted small">
+                                    Ingreso de las calificaciones tributarias
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Gestión y Herramientas -->
+        <div class="section-group section-herramientas">
+            <h3 class="fw-bold text-secondary mb-4">
+                <i class="bi bi-tools"></i> Gestión y Herramientas
+            </h3>
+            <div class="row g-4">
+                <!-- Card Visualización Calificaciones -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'VisualizarTributaria' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-purple bg-opacity-10 mx-auto card-icon-purple">
+                                        <i class="bi bi-eye fs-1"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Visualización de Calificaciones</h5>
+                                <p class="card-text text-muted small">
+                                    Visualización de las calificaciones tributarias
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Editar Calificaciones -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'ModificarClasificaciones' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-warning bg-opacity-10 mx-auto">
+                                        <i class="bi bi-pencil-square fs-1 text-warning"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Editar Calificaciones</h5>
+                                <p class="card-text text-muted small">
+                                    Modificar y editar calificaciones existentes
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Formato de Archivo -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'FormatoArchivo' %}" class="text-decoration-none" target="_blank">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-secondary bg-opacity-10 mx-auto">
+                                        <i class="bi bi-file-earmark-text fs-1 text-secondary"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Formato de Archivo</h5>
+                                <p class="card-text text-muted small">
+                                    Especificación de campos para carga masiva
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card Reportes -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'Reportes' %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 shadow-sm hover-card">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <div class="icon-circle bg-danger bg-opacity-10 mx-auto">
+                                        <i class="bi bi-bar-chart-line fs-1 text-danger"></i>
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold text-dark">Reportes</h5>
+                                <p class="card-text text-muted small">
+                                    Generación de reportes y estadísticas
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE INFORMACIÓN - Cards informativas -->
+    <div class="bg-white py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary mb-2">Sobre NUAM</h2>
+                <p class="text-muted">Conoce más sobre nuestra plataforma y objetivos</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- CARD 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm info-card">
+                        <img src="{% static 'Prototipo/img/nuam_HD.png' %}" class="card-img-top p-4 info-card-img" alt="Imagen NUAM">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="bi bi-building"></i> ¿Qué es NUAM?
+                            </h5>
+                            <p class="card-text text-muted">
+                                Holding Regional que integra las bolsas de valores de Santiago (Chile), Lima (Perú) y Colombia en un único mercado,
+                                creando una plataforma común con el objetivo de desarrollar la economía de la región y generar más oportunidades para inversionistas, empresas e intermediarios financieros.
+                            </p>
+                            <a href="https://www.nuam.com/" target="_blank" class="btn btn-primary">
+                                <i class="bi bi-arrow-right-circle"></i> Conocer más
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm info-card">
+                        <img src="{% static 'Prototipo/img/xd.jpg' %}" class="card-img-top info-card-img-cover" alt="Cómo funciona">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="bi bi-gear"></i> ¿Cómo funciona?
+                            </h5>
+                            <p class="card-text text-muted">
+                                Nuam opera como una holding que posee las filiales de las bolsas de valores de estos países, incluyendo los depósitos de valores y las cámaras de compensación y liquidación. 
+                                A través de una plataforma tecnológica unificada, los inversores podrán acceder a un mercado más grande.
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=JdrZCtu9Mtc&t=12s" class="btn btn-primary" target="_blank">
+                                <i class="bi bi-play-circle-fill"></i> Ver video
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm info-card">
+                        <img src="{% static 'Prototipo/img/objetivos.jpeg' %}" class="card-img-top info-card-img-cover" alt="Objetivos">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="bi bi-bullseye"></i> Nuestros objetivos
+                            </h5>
+                            <p class="card-text text-muted">
+                                <i class="bi bi-check-circle-fill text-success"></i> <strong>Integrar mercados:</strong> Unificar las bolsas de tres países.<br>
+                                <i class="bi bi-check-circle-fill text-success"></i> <strong>Impulsar la economía:</strong> Potenciar el crecimiento regional.<br>
+                                <i class="bi bi-check-circle-fill text-success"></i> <strong>Beneficiar a los participantes:</strong> Ofrecer mayor diversificación y oportunidades.
+                            </p>
+                            <a href="#" class="btn btn-primary">
+                                <i class="bi bi-info-circle-fill"></i> Más información
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <ul class="nav justify-content-center mb-3">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+562 2399 3000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Prototipo/js/bienvenida.js' %}"></script>
+    
+    <!-- Script para navbar fijo -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Asegurar que el navbar se mantenga fijo
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                navbar.style.position = 'fixed';
+                navbar.style.top = '0';
+                navbar.style.left = '0';
+                navbar.style.right = '0';
+                navbar.style.zIndex = '1030';
+                navbar.style.width = '100%';
+            }
+            
+            // Ajustar el padding del body según la altura del navbar
+            const adjustBodyPadding = () => {
+                if (navbar) {
+                    const navbarHeight = navbar.offsetHeight;
+                    document.body.style.paddingTop = navbarHeight + 'px';
+                }
+            };
+            
+            // Ajustar al cargar y al redimensionar
+            adjustBodyPadding();
+            window.addEventListener('resize', adjustBodyPadding);
+            
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const navbarHeight = navbar ? navbar.offsetHeight : 80;
+                        const targetPosition = target.offsetTop - navbarHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

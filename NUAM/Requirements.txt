@@ -1,0 +1,28 @@
+# requirements.txt - CON SELENIUM Y SEGURIDAD
+Django==5.2.6
+psycopg2-binary==2.9.9
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-filter==23.5
+openpyxl==3.1.2
+pandas==2.1.4
+Pillow==10.1.0
+
+# Testing Backend (Pytest)
+pytest==7.4.3
+pytest-django==4.7.0
+pytest-cov==4.1.0
+
+# Testing Frontend (Selenium) ⭐ NUEVO
+selenium==4.15.2
+webdriver-manager==4.0.1
+
+# Monitoreo y Seguridad ⭐ NUEVO
+psutil==5.9.6
+bandit==1.7.5
+safety==2.3.5
+
+# JWT Authentication ⭐ NUEVO
+PyJWT==2.8.0
+djangorestframework-simplejwt==5.3.0
+cryptography==41.0.7

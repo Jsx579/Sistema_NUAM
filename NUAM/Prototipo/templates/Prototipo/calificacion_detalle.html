@@ -1,0 +1,362 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Detalle Calificación #{{ calificacion.pk }} - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'PanelCorredor' %}">NUAM</a>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="navbar-text me-3 text-white">
+                    <strong>{{ request.user.nombre }}</strong>
+                </span>
+                <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold text-primary">
+                    <i class="bi bi-file-text"></i> Detalle de Calificación
+                </h2>
+                <p class="text-muted">Visualización completa de la calificación tributaria</p>
+            </div>
+            <div>
+                <a href="{% url 'PanelCorredor' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-4 mb-5">
+        
+        <!-- Card de Información General -->
+        <div class="card shadow-lg border-0 rounded-3 mb-4">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-info-circle"></i> Información General
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-row">
+                            <div class="info-label">ID Calificación</div>
+                            <div class="info-value">#{{ calificacion.pk }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Ejercicio</div>
+                            <div class="info-value">{{ calificacion.ejercicio }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Instrumento</div>
+                            <div class="info-value fw-bold">{{ calificacion.instrumento }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Descripción</div>
+                            <div class="info-value">{{ calificacion.descripcion }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Mercado</div>
+                            <div class="info-value">{{ calificacion.get_mercado_display }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Tipo de Sociedad</div>
+                            <div class="info-value">{{ calificacion.get_tipo_sociedad_display }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-row">
+                            <div class="info-label">Fecha Pago</div>
+                            <div class="info-value">{{ calificacion.fecha_pago|date:"d/m/Y" }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Secuencia Evento</div>
+                            <div class="info-value">{{ calificacion.secuencia }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Dividendo</div>
+                            <div class="info-value">{{ calificacion.dividendo }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Valor Histórico</div>
+                            <div class="info-value">{{ calificacion.valor_historico }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Factor Actualización</div>
+                            <div class="info-value">{{ calificacion.factor_actualizacion }}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Estado</div>
+                            <div class="info-value">
+                                {% if calificacion.estado == 'Pendiente' %}
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                {% elif calificacion.estado == 'Completa' %}
+                                    <span class="badge bg-success">Completa</span>
+                                {% elif calificacion.estado == 'Rechazada' %}
+                                    <span class="badge bg-danger">Rechazada</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if calificacion.observacion %}
+                <div class="mt-3 pt-3 border-top">
+                    <div class="info-label">Observaciones</div>
+                    <div class="info-value">{{ calificacion.observacion }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Card de Resumen de Factores -->
+        <div class="card shadow-lg border-0 rounded-3 mb-4">
+            <div class="card-header bg-info text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-calculator"></i> Resumen de Factores
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 bg-warning bg-opacity-10">
+                            <div class="fs-5 fw-bold text-warning">{{ suma_criticos|floatformat:8 }}</div>
+                            <div class="small text-muted">Suma Factores Críticos (8-19)</div>
+                            <div class="small mt-1">
+                                {% if suma_criticos <= 1.0 %}
+                                    <span class="badge bg-success">✓ Válido</span>
+                                {% else %}
+                                    <span class="badge bg-danger">✗ Excede límite</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 bg-primary bg-opacity-10">
+                            <div class="fs-5 fw-bold text-primary">{{ suma_total|floatformat:8 }}</div>
+                            <div class="small text-muted">Suma Total (Factores 8-37)</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 bg-secondary bg-opacity-10">
+                            <div class="fs-5 fw-bold text-secondary">{{ factores.count }}</div>
+                            <div class="small text-muted">Total de Factores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de Factores Detallados -->
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-success text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-list-ol"></i> Detalle de Factores (30 factores)
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                
+                <!-- Factores Críticos -->
+                <h6 class="fw-bold text-warning mb-3">
+                    <i class="bi bi-exclamation-triangle"></i> Factores Críticos (8-19)
+                </h6>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-warning">
+                            <tr>
+                                <th class="fw-semibold table-col-15">Factor</th>
+                                <th class="fw-semibold table-col-25">Valor</th>
+                                <th class="fw-semibold">Porcentaje</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for factor in factores %}
+                                {% if forloop.counter <= 12 %}
+                                <tr class="factor-row factor-critico">
+                                    <td class="fw-semibold">{{ factor.nombre }}</td>
+                                    <td class="font-monospace">{{ factor.valor|floatformat:8 }}</td>
+                                    <td>
+                                        <div class="progress progress-25">
+                                            <div class="progress-bar bg-warning" 
+                                                 role="progressbar" 
+                                                 data-width="{{ factor.porcentaje|floatformat:2 }}"
+                                                 aria-valuenow="{{ factor.porcentaje }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ factor.porcentaje|floatformat:2 }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                            <tr class="table-warning fw-bold">
+                                <td>SUBTOTAL CRÍTICOS</td>
+                                <td class="font-monospace">{{ suma_factores_criticos|floatformat:8 }}</td>
+                                <td>
+                                    {% if es_valida %}
+                                        <span class="badge bg-success">✓ Dentro del límite (≤ 1.0)</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">✗ Excede el límite</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Factores Complementarios -->
+                <h6 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-plus-circle"></i> Factores Complementarios (20-37)
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold table-col-15">Factor</th>
+                                <th class="fw-semibold table-col-25">Valor</th>
+                                <th class="fw-semibold">Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for factor in factores %}
+                                {% if forloop.counter > 12 %}
+                                <tr class="factor-row">
+                                    <td class="fw-semibold">{{ factor.nombre }}</td>
+                                    <td class="font-monospace">{{ factor.valor|floatformat:8 }}</td>
+                                    <td class="small text-muted">Factor complementario</td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="row g-3 mt-4">
+            <div class="col-md-3">
+                <a href="{% url 'ModificarClasificaciones' %}" class="btn btn-secondary btn-lg w-100">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+            
+            {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+            <div class="col-md-3">
+                <a href="{% url 'calificacion_editar' calificacion.pk %}" 
+                   class="btn btn-warning btn-lg w-100">
+                    <i class="bi bi-pencil-square"></i> Editar Información
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="{% url 'calificacion_editar_paso2' calificacion.pk %}" 
+                   class="btn btn-primary btn-lg w-100">
+                    <i class="bi bi-calculator"></i> Editar Factores
+                </a>
+            </div>
+            <div class="col-md-3">
+                <button type="button" class="btn btn-danger btn-lg w-100" 
+                        data-bs-toggle="modal" data-bs-target="#deleteModal">
+                    <i class="bi bi-trash"></i> Eliminar
+                </button>
+            </div>
+            {% else %}
+            <div class="col-md-9">
+                <div class="alert alert-info mb-0 d-flex align-items-center">
+                    <i class="bi bi-info-circle fs-4 me-3"></i>
+                    <div>
+                        <strong>Calificación Completa</strong><br>
+                        Esta calificación ya está completa y no puede ser editada. 
+                        Contacte al administrador si necesita realizar cambios.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Modal de Confirmación de Eliminación -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="deleteModalLabel">
+                            <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-3">¿Está seguro que desea eliminar esta calificación?</p>
+                        <div class="alert alert-warning">
+                            <strong>Advertencia:</strong> Esta acción no se puede deshacer.
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            <li><strong>ID:</strong> #{{ calificacion.pk }}</li>
+                            <li><strong>Instrumento:</strong> {{ calificacion.instrumento }}</li>
+                            <li><strong>Ejercicio:</strong> {{ calificacion.ejercicio }}</li>
+                        </ul>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </button>
+                        <form method="post" action="{% url 'calificacion_eliminar' calificacion.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Eliminar Definitivamente
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+56223993000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        // Aplicar anchos dinámicos a las barras de progreso
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.progress-bar[data-width]').forEach(function(bar) {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = width + '%';
+            });
+        });
+    </script>
+</body>
+</html>

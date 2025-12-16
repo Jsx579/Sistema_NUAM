@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <title>{{ titulo }} - NUAM</title>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="d-flex align-items-center ms-auto">
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="flex-grow-1">
+        <div class="container py-5">
+            <h1>{{ titulo }}</h1>
+            
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="card shadow">
+                <div class="card-body">
+                    
+                    <form method="post" id="calificacion-form">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <h4 class="mb-3 text-primary">Datos Principales</h4>
+                        <div class="row">
+                            {% for field in form %}
+                                <div class="col-md-4 mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <hr>
+
+                        <h4 class="mb-3 text-primary">Factores Tributarios (Factor 8 al 37)</h4>
+                        
+                        {{ factor_formset.management_form }} 
+
+                        {% if factor_formset.non_form_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in factor_formset.non_form_errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div id="suma-error-alert" class="alert alert-warning d-none">
+                            ⚠️ **Advertencia (Local):** La suma de los Factores 8 al 19 no puede ser mayor a **1.0**. Actualmente es: <strong id="suma-valor">0.00000000</strong>.
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="table-col-30">Nombre del Factor</th>
+                                        <th>Valor (máx. 8 decimales)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for form_factor in factor_formset %}
+                                    <tr>
+                                        <td>
+                                            {{ form_factor.nombre }}
+                                        </td>
+                                        <td>
+                                            {{ form_factor.valor }}
+                                            {% for error in form_factor.valor.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                                            {{ form_factor.id }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-4">
+                            <button type="submit" id="btn-submit" class="btn btn-success btn-lg px-5">
+                                <i class="bi bi-save"></i> GRABAR
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-lg px-5" onclick="window.history.back()">
+                                <i class="bi bi-x-circle"></i> CANCELAR
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+562 2399 3000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('calificacion-form');
+            // La clase .factor-input está definida en forms.py
+            const factorInputs = document.querySelectorAll('.factor-input'); 
+            const sumaAlert = document.getElementById('suma-error-alert');
+            const sumaValorDisplay = document.getElementById('suma-valor');
+            const submitButton = document.getElementById('btn-submit');
+
+            function validarSumaFactores() {
+                let suma = 0;
+                let isValid = true;
+                
+                factorInputs.forEach(input => {
+                    // El campo de nombre del factor es el input oculto en la celda anterior
+                    const nombreInput = input.closest('td').previousElementSibling.querySelector('input[readonly]');
+                    
+                    if (nombreInput) {
+                        const nombre = nombreInput.value;
+                        const match = nombre.match(/Factor (\d+)/);
+                        
+                        // Solo sumamos si el factor está en el rango 8 al 19
+                        if (match) {
+                            const factorNum = parseInt(match[1]);
+                            if (factorNum >= 8 && factorNum <= 19) {
+                                // Reemplaza coma por punto y parsea el valor
+                                let valor = parseFloat(input.value.replace(',', '.')) || 0; 
+                                suma += valor;
+                            }
+                        }
+                    }
+                });
+
+                // Redondear para evitar problemas de coma flotante y asegurar 8 decimales en la visualización
+                const sumaRedondeada = parseFloat(suma.toFixed(8)); 
+                
+                // Formatear para mostrar en la interfaz (usando punto como separador decimal para Chile)
+                // Usamos `toFixed(8)` para forzar los 8 decimales, luego reemplazamos el punto decimal por coma si es necesario.
+                sumaValorDisplay.textContent = sumaRedondeada.toFixed(8).replace('.', ',');
+
+                // Aplicar la restricción del HDU: suma <= 1
+                if (sumaRedondeada > 1.00000000) {
+                    sumaAlert.classList.remove('d-none');
+                    isValid = false;
+                } else {
+                    sumaAlert.classList.add('d-none');
+                    isValid = true;
+                }
+                
+                // Deshabilitar el botón de GRABAR si hay un error en la suma (validación de UX)
+                submitButton.disabled = !isValid; 
+                return isValid;
+            }
+
+            // Asignar el listener a todos los campos de factor
+            factorInputs.forEach(input => {
+                input.addEventListener('input', validarSumaFactores);
+                input.addEventListener('change', validarSumaFactores); // También útil si el usuario pega datos
+            });
+            
+            // Validar al cargar la página por si hay valores precargados (ej. en caso de error de POST)
+            validarSumaFactores(); 
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Ingreso Manual por Monto - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                {% if user.is_authenticated %}
+                    <span class="navbar-text me-3 text-white">
+                        <strong>{{ user.nombre }}</strong>
+                    </span>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                        Cerrar Sesión
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                <h1 class="display-6 fw-bold text-primary">Ingreso Manual por Monto</h1>
+                <p class="text-muted">Ingrese una calificación tributaria especificando el monto</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Formulario de Ingreso -->
+    <div class="container mt-4 mb-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-success text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-cash-stack"></i> Datos de la Calificación
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="formIngresoMonto">
+                    {% csrf_token %}
+
+                    <!-- Información -->
+                    <div class="alert alert-info mb-4">
+                        <strong><i class="bi bi-info-circle"></i> Información:</strong> 
+                        Complete los campos críticos. El sistema calculará automáticamente los factores tributarios.
+                    </div>
+
+                    <!-- Campos Críticos -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label for="ejercicio" class="form-label fw-semibold">
+                                Ejercicio <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="ejercicio" 
+                                   name="ejercicio" 
+                                   placeholder="2024"
+                                   maxlength="4"
+                                   required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="instrumento" class="form-label fw-semibold">
+                                Instrumento <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control text-uppercase" 
+                                   id="instrumento" 
+                                   name="instrumento" 
+                                   placeholder="COPEC"
+                                   maxlength="50"
+                                   required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="monto" class="form-label fw-semibold">
+                                Monto <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="monto" 
+                                       name="monto" 
+                                       placeholder="0.00"
+                                       step="0.01"
+                                       min="0"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="fecha_pago" class="form-label fw-semibold">
+                                Fecha Pago <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   id="fecha_pago" 
+                                   name="fecha_pago" 
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="mercado" class="form-label fw-semibold">
+                                Mercado <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="mercado" name="mercado" required>
+                                <option value="">Seleccione...</option>
+                                <option value="RV">Renta Variable</option>
+                                <option value="RF">Renta Fija</option>
+                                <option value="OT">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="tipo_sociedad" class="form-label fw-semibold">
+                                Tipo Sociedad <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="tipo_sociedad" name="tipo_sociedad" required>
+                                <option value="">Seleccione...</option>
+                                <option value="A">Anónima</option>
+                                <option value="L">Limitada</option>
+                                <option value="O">Otra</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="secuencia" class="form-label fw-semibold">
+                                Secuencia
+                            </label>
+                            <input type="number" 
+                                   class="form-control" 
+                                   id="secuencia" 
+                                   name="secuencia" 
+                                   value="1"
+                                   min="1">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-10">
+                            <label for="descripcion" class="form-label fw-semibold">
+                                Descripción
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="descripcion" 
+                                   name="descripcion" 
+                                   placeholder="Descripción (opcional)"
+                                   maxlength="255">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold d-block">ISFUT</label>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="acogido_isfut" name="acogido_isfut">
+                                <label class="form-check-label" for="acogido_isfut">
+                                    Aplica
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa del Cálculo -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h6 class="fw-bold text-primary mb-3">
+                                <i class="bi bi-calculator"></i> Vista Previa del Cálculo
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong>Monto Ingresado:</strong> 
+                                        <span id="preview_monto" class="text-success">$0.00</span>
+                                    </p>
+                                    <p class="mb-2">
+                                        <strong>Factor Base (estimado):</strong> 
+                                        <span id="preview_factor" class="text-info">0.00000000</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle"></i> 
+                                        El factor se calcula automáticamente basándose en el monto ingresado y las reglas tributarias vigentes.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'Bienvenida' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <div>
+                            <button type="button" class="btn btn-outline-primary me-2" onclick="limpiarFormulario()">
+                                <i class="bi bi-x-circle"></i> Limpiar
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle"></i> Guardar Calificación
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Card de Ayuda -->
+        <div class="card shadow-sm border-0 rounded-3 mt-4">
+            <div class="card-body">
+                <h6 class="fw-bold"><i class="bi bi-question-circle"></i> Cálculo Automático</h6>
+                <p class="mb-2">
+                    El <strong>Factor 8</strong> se calcula como: <code>min(monto / 1,000,000, 1.0)</code>. 
+                    Los demás factores se inicializan en 0. Puede modificarlos posteriormente.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Prototipo/js/ingresoManualMonto.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Ingreso Factores Tributarios - NUAM</title>
+</head>
+<body class="bg-light calificacion-paso2-backup-body">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'PanelCorredor' %}">NUAM</a>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="navbar-text me-3 text-white">
+                    <strong>{{ request.user.nombre }}</strong>
+                </span>
+                <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container-fluid mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Panel de Suma de Factores Críticos -->
+    <div class="container-fluid mt-3">
+        <div class="alert alert-info alert-small-font" id="panelSuma">
+            <strong>Suma Factores 8-19:</strong>
+            <span id="valorSuma">{{ suma_actual|default:"0.00000000" }}</span> / 1.00000000
+            <div class="progress mt-2 progress-height-10">
+                <div id="barraSuma" 
+                    class="progress-bar bg-success" 
+                    role="progressbar" 
+                    class="progress-width-0">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario Principal -->
+    <div class="container-fluid mt-4 mb-5 px-4">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    {% if es_edicion %}
+                        <i class="bi bi-pencil-square"></i> {{ titulo }}
+                    {% else %}
+                        <i class="bi bi-plus-circle"></i> INGRESO CALIFICACIONES TRIBUTARIAS - PASO 2
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                
+                <!-- Header Info -->
+                <div class="header-info mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Mercado</span>
+                                <span class="header-info-value">{{ calificacion.get_mercado_display }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Fecha Pago</span>
+                                <span class="header-info-value">{{ calificacion.fecha_pago|date:"d-m-Y" }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Secuencia Evento</span>
+                                <span class="header-info-value">{{ calificacion.secuencia }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Instrumento</span>
+                                <span class="header-info-value">{{ calificacion.instrumento }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Año</span>
+                                <span class="header-info-value">{{ calificacion.ejercicio }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Valor Histórico</span>
+                                <span class="header-info-value">{{ calificacion.valor_historico }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="header-info-item">
+                                <span class="header-info-label">Descripción</span>
+                                <span class="header-info-value">{{ calificacion.descripcion|truncatewords:5 }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="ingresoMontos" 
+                                       {% if calificacion.ingreso_por_montos %}checked{% endif %} disabled>
+                                <label class="form-check-label fw-semibold" for="ingresoMontos">
+                                    Ingreso por Montos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post" id="factoresForm">
+                    {% csrf_token %}
+                    {{ factor_formset.management_form }}
+
+                    <!-- Grid de 3 Columnas con 30 Factores -->
+                    <div class="row g-3">
+                        {% for form in factor_formset %}
+                            <div class="col-md-4">
+                                <div class="mb-2">
+                                    <!-- ID del formulario (oculto) -->
+                                    {{ form.id }}
+                                    
+                                    <!-- Label con el nombre del factor -->
+                                    <label class="factor-label text-muted">
+                                        {{ form.instance.nombre|default:"Factor" }}
+                                        {% if forloop.counter <= 12 %}
+                                            <span class="badge bg-warning text-dark ms-1 badge-xs">Crítico</span>
+                                        {% endif %}
+                                    </label>
+                                    
+                                    <!-- Campo oculto para el nombre -->
+                                    {{ form.nombre }}
+                                    
+                                    <!-- Campo visible para el valor -->
+                                    {{ form.valor }}
+                                    
+                                    <!-- Errores del campo -->
+                                    {% if form.valor.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ form.valor.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Errores globales del formset -->
+                    {% if factor_formset.non_form_errors %}
+                        <div class="alert alert-danger mt-3">
+                            {{ factor_formset.non_form_errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <button type="submit" class="btn btn-success btn-lg px-5" id="btnGrabar">
+                            <i class="bi bi-save"></i> GRABAR
+                        </button>
+                        <a href="{% url 'PanelCorredor' %}" class="btn btn-secondary btn-lg px-5">
+                            CANCELAR
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+56223993000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleccionar todos los inputs de factores
+            const factorInputs = document.querySelectorAll('input[name$="-valor"]');
+            const valorSuma = document.getElementById('valorSuma');
+            const barraSuma = document.getElementById('barraSuma');
+            const panelSuma = document.getElementById('panelSuma');
+            const btnGrabar = document.getElementById('btnGrabar');
+
+            function calcularSuma() {
+                let suma = 0;
+                
+                // Recorrer los primeros 12 inputs (índices 0-11 = Factores 8-19)
+                factorInputs.forEach((input, index) => {
+                    if (index >= 0 && index <= 11) { // Factores 8-19 (primeros 12)
+                        const valor = parseFloat(input.value) || 0;
+                        suma += valor;
+                    }
+                });
+
+                // Actualizar la visualización
+                valorSuma.textContent = suma.toFixed(8);
+                
+                // Calcular porcentaje para la barra
+                const porcentaje = (suma * 100).toFixed(2);
+                barraSuma.style.width = porcentaje + '%';
+
+                // Cambiar color según la validación
+                if (suma > 1.00000001) { // Margen de error por decimales
+                    barraSuma.classList.remove('bg-success', 'bg-warning');
+                    barraSuma.classList.add('bg-danger');
+                    panelSuma.classList.remove('alert-info', 'alert-success');
+                    panelSuma.classList.add('alert-danger');
+                    btnGrabar.disabled = true;
+                } else if (suma > 0.95) {
+                    barraSuma.classList.remove('bg-success', 'bg-danger');
+                    barraSuma.classList.add('bg-warning');
+                    panelSuma.classList.remove('alert-info', 'alert-danger');
+                    panelSuma.classList.add('alert-success');
+                    btnGrabar.disabled = false;
+                } else {
+                    barraSuma.classList.remove('bg-warning', 'bg-danger');
+                    barraSuma.classList.add('bg-success');
+                    panelSuma.classList.remove('alert-danger', 'alert-success');
+                    panelSuma.classList.add('alert-info');
+                    btnGrabar.disabled = false;
+                }
+            }
+
+            // Agregar evento a todos los inputs
+            factorInputs.forEach(input => {
+                input.addEventListener('input', calcularSuma);
+                input.addEventListener('change', calcularSuma);
+                
+                // Auto-formatear a 8 decimales al salir del campo
+                input.addEventListener('blur', function() {
+                    const valor = parseFloat(this.value);
+                    if (!isNaN(valor)) {
+                        this.value = valor.toFixed(8);
+                    }
+                    calcularSuma();
+                });
+            });
+
+            // Calcular suma inicial
+            calcularSuma();
+
+            // Auto-dismiss alerts después de 5 segundos
+            setTimeout(function() {
+                const alerts = document.querySelectorAll('.alert-dismissible');
+                alerts.forEach(alert => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

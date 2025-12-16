@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Panel de Auditor - NUAM</title>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="d-flex align-items-center ms-auto">
+                    <a href="{% url 'PanelReportes' %}" class="btn btn-outline-warning btn-sm me-3">
+                        <i class="bi bi-file-earmark-bar-graph"></i> Reportes
+                    </a>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 flex-grow-1">
+        <h1 class="text-secondary mb-4"><i class="bi bi-person-workspace"></i> Panel de Auditor</h1>
+        
+        <p class="lead">Bienvenido/a, <strong>{{ request.user.nombre|default:"Auditor" }}</strong>. En este panel puede revisar la actividad del sistema y las calificaciones pendientes de revisión.</p>
+
+        <div class="row mb-5">
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card text-white bg-warning card-summary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Por Revisar</h5>
+                        <p class="card-text fs-2 mb-0">{{ calificaciones_por_revisar_count }}</p>
+                        <a href="#calificaciones_pendientes" class="text-white small fw-bold">Ver Detalles <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card text-white bg-success card-summary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i> Calificaciones Aprobadas</h5>
+                        <p class="card-text fs-2 mb-0">{{ calificaciones_aprobadas_count }}</p>
+                        <a href="{% url 'VisualizarTributaria' %}" class="text-white small fw-bold">Ir al Mantenedor <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card text-white bg-info card-summary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold"><i class="bi bi-clipboard-data-fill me-2"></i> Total de Logs</h5>
+                        <p class="card-text fs-2 mb-0">{{ logs_count }}</p>
+                        <a href="#logs_actividad" class="text-white small fw-bold">Ver Historial <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-4 mb-3 text-secondary" id="calificaciones_pendientes"><i class="bi bi-list-check me-2"></i> Calificaciones Pendientes de Revisión</h2>
+        <div class="table-responsive mb-5 bg-white p-3 rounded shadow-sm">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Instrumento</th>
+                        <th scope="col">Mercado</th>
+                        <th scope="col">Ejercicio</th>
+                        <th scope="col">Fecha Creación</th>
+                        <th scope="col">Creador</th>
+                        <th scope="col" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for calificacion in calificaciones_pendientes %}
+                    <tr>
+                        <th scope="row">{{ calificacion.pk }}</th>
+                        <td>{{ calificacion.instrumento }}</td>
+                        <td>{{ calificacion.mercado }}</td>
+                        <td>{{ calificacion.ejercicio }}</td>
+                        <td>{{ calificacion.fecha_creacion|date:"Y-m-d H:i" }}</td>
+                        <td>{{ calificacion.usuario_creador.nombre|default:"N/A" }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'CalificacionRevisar' calificacion.pk %}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Revisar
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No hay calificaciones pendientes de revisión.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="mt-4 mb-3 text-secondary" id="logs_actividad"><i class="bi bi-clock-history me-2"></i> Registros de Actividad (Logs Recientes)</h2>
+        <div class="table-responsive mb-5 bg-white p-3 rounded shadow-sm">
+            <table class="table table-sm table-striped align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th scope="col">Fecha/Hora</th>
+                        <th scope="col">Acción</th>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs_recientes %}
+                    <tr>
+                        <td class="log-timestamp">{{ log.fecha_hora|date:"Y-m-d H:i:s" }}</td>
+                        <td><span class="badge bg-secondary">{{ log.accion }}</span></td>
+                        <td>{{ log.usuario.email|default:"Sistema" }}</td>
+                        <td class="small">{{ log.detalle_cambio|truncatechars:100 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No hay registros de actividad recientes.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="text-end">
+                 <a href="{% url 'PanelReportes' %}" class="btn btn-sm btn-outline-secondary">
+                    Ver Reportes de Logs Completos <i class="bi bi-arrow-right-circle"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Carga por Monto - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                {% if user.is_authenticated %}
+                    <span class="navbar-text me-3 text-white">
+                        <strong>{{ user.nombre }}</strong>
+                    </span>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">
+                        Cerrar Sesion
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                <h1 class="display-6 fw-bold text-primary">Carga Masiva por Monto</h1>
+                <p class="text-muted">Carga de calificaciones tributarias especificando montos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Formulario de Carga -->
+    <div class="container mt-4 mb-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-success text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-cash-stack"></i> Cargar Archivo por Monto
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" id="formCargaMonto">
+                    {% csrf_token %}
+
+                    <!-- Instrucciones -->
+                    <div class="alert alert-info mb-4">
+                        <h6 class="fw-bold mb-2">
+                            <i class="bi bi-info-circle"></i> Instrucciones
+                        </h6>
+                        <ul class="mb-0">
+                            <li>El archivo debe estar en formato CSV</li>
+                            <li>Debe incluir columnas: EJERCICIO, INSTRUMENTO, MONTO, FECHA_PAGO</li>
+                            <li>Los montos se convertiran automaticamente a factores</li>
+                            <li>Formato de fecha: DD-MM-YYYY o YYYY-MM-DD</li>
+                        </ul>
+                    </div>
+
+                    <!-- Seleccion de Archivo -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-12">
+                            <label for="archivo" class="form-label fw-semibold">
+                                Seleccionar Archivo CSV <span class="text-danger">*</span>
+                            </label>
+                            <input type="file" 
+                                   class="form-control" 
+                                   id="archivo" 
+                                   name="archivo" 
+                                   accept=".csv"
+                                   required>
+                            <small class="text-muted">Formatos aceptados: .csv</small>
+                        </div>
+                    </div>
+
+                    <!-- Opciones de Carga -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="validarSolo" name="validar_solo">
+                                <label class="form-check-label fw-semibold" for="validarSolo">
+                                    Solo validar (no guardar)
+                                </label>
+                                <small class="d-block text-muted">Verifica el archivo sin guardar los datos</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="actualizarExistentes" name="actualizar_existentes" checked>
+                                <label class="form-check-label fw-semibold" for="actualizarExistentes">
+                                    Actualizar registros existentes
+                                </label>
+                                <small class="d-block text-muted">Actualiza si ya existe el registro</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'ClasificacionesTributarias' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-upload"></i> Cargar Archivo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Card de Formato Esperado -->
+        <div class="card shadow-sm border-0 rounded-3 mt-4">
+            <div class="card-header bg-light py-3">
+                <h6 class="mb-0 fw-semibold text-dark">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Formato del Archivo CSV
+                </h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Ejemplo de estructura:</strong></p>
+                <pre class="bg-light p-3 rounded"><code>EJERCICIO,INSTRUMENTO,MONTO,FECHA_PAGO,DESCRIPCION
+2024,COPEC,1500000,30-12-2024,DIVIDENDO ORDINARIO
+2024,CHILE,850000,15-01-2025,DIVIDENDO EXTRAORDINARIO
+2024,ENELAM,2300000,20-02-2025,DIVIDENDO ORDINARIO</code></pre>
+                
+                <div class="alert alert-warning mt-3">
+                    <strong>Nota:</strong> El sistema calculara automaticamente los factores tributarios basandose en los montos proporcionados.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        document.getElementById('formCargaMonto').addEventListener('submit', function(e) {
+            const archivo = document.getElementById('archivo').files[0];
+            
+            if (!archivo) {
+                e.preventDefault();
+                alert('Por favor seleccione un archivo');
+                return;
+            }
+            
+            if (!archivo.name.endsWith('.csv')) {
+                e.preventDefault();
+                alert('El archivo debe ser formato CSV');
+                return;
+            }
+            
+            // Mostrar indicador de carga
+            const btn = this.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Cargando...';
+        });
+    </script>
+</body>
+</html>

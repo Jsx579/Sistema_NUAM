@@ -1,0 +1,3782 @@
+/* ========================================
+   ESTILOS GENERALES
+   ======================================== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0; /* Asegurar que no haya padding superior */
+}
+
+/* ========================================
+   NAVBAR FIJO
+   ======================================== */
+/* Navbar fijo en la parte superior */
+.navbar.sticky-top {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1030 !important;
+    width: 100% !important;
+}
+
+/* Compensar el espacio del navbar fijo */
+body {
+    padding-top: 76px; /* Altura aproximada del navbar */
+}
+
+/* Ajuste para diferentes tamaños de pantalla */
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 70px; /* Navbar más pequeño en móvil */
+    }
+}
+
+/* Asegurar que el navbar no se mueva */
+.navbar {
+    transition: none !important;
+}
+
+/* Dropdown del navbar */
+.navbar .dropdown-menu {
+    position: absolute !important;
+    z-index: 1031 !important;
+}
+
+/* Contenedor principal centrado */
+.min-vh-100 {
+    min-height: calc(100vh - 200px);
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+/* Card mejorado con animación */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+/* Bordes redondeados del card */
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+.rounded-3 {
+    border-radius: 0.75rem !important;
+}
+
+/* ========================================
+   FORMULARIOS E INPUTS
+   ======================================== */
+/* Inputs más bonitos */
+.form-control {
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Mejoras para inputs grandes */
+.form-control-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+}
+
+/* Inputs pequeños para filtros de tabla */
+.form-control-sm {
+    border: 1px solid #dee2e6;
+    font-size: 0.875rem;
+}
+
+.form-control-sm:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+}
+
+/* ========================================
+   MENSAJES Y ALERTAS
+   ======================================== */
+/* Contenedor de mensajes de error/éxito */
+#messageContainer {
+    margin-bottom: 20px;
+}
+
+#messageContainer .alert {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+/* Animación para los campos con error */
+.is-invalid {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ========================================
+   PASSWORD FIELD
+   ======================================== */
+/* Wrapper para el campo de contraseña con botón */
+.password-wrapper {
+    position: relative;
+}
+
+/* Botón para mostrar/ocultar contraseña */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 5px;
+    z-index: 10;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+}
+
+.toggle-password:hover {
+    opacity: 0.6;
+}
+
+.toggle-password:focus {
+    outline: 2px solid #0d6efd;
+    outline-offset: 2px;
+    border-radius: 5px;
+}
+
+/* Ajuste para que el texto no se sobreponga al botón */
+.password-wrapper .form-control {
+    padding-right: 50px;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+/* Botón principal (primary) */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Botones de acción con ancho mínimo */
+.btn-action {
+    min-width: 140px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-action:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   SPINNER Y LOADING
+   ======================================== */
+/* Spinner de carga */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* ========================================
+   CHECKBOX Y RADIO
+   ======================================== */
+/* Checkbox mejorado */
+.form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.form-check-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* ========================================
+   ENLACES
+   ======================================== */
+/* Links */
+a {
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #764ba2 !important;
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+/* Navbar con gradiente */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   TABLAS
+   ======================================== */
+/* Tabla con hover mejorado */
+.table-hover tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.08);
+    transition: background-color 0.2s ease;
+}
+
+/* Headers de tabla */
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Tabla responsive mejor scroll */
+.table-responsive {
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   SECCIÓN DE FILTROS
+   ======================================== */
+/* Sección de filtros con gradiente */
+.filter-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Labels de filtros */
+.filter-section .form-label {
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   PAGINACIÓN
+   ======================================== */
+/* Paginación mejorada */
+.pagination .page-link {
+    border-radius: 0.375rem;
+    margin: 0 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+footer .nav-link {
+    color: #6c757d;
+    transition: color 0.2s ease;
+}
+
+footer .nav-link:hover {
+    color: #667eea !important;
+}
+
+/* ========================================
+   UTILIDADES Y HELPERS
+   ======================================== */
+/* Sombras personalizadas */
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.15) !important;
+}
+
+/* Gap personalizado */
+.gap-2 {
+    gap: 0.5rem !important;
+}
+
+.gap-3 {
+    gap: 1rem !important;
+}
+
+/* ========================================
+   PÁGINA DE INICIO - CARDS HOVER
+   ======================================== */
+/* Cards con hover mejorado para menú de navegación */
+.hover-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Círculos de iconos */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover .icon-circle {
+    transform: scale(1.1);
+}
+
+/* Enlaces sin subrayado para cards */
+a.text-decoration-none:hover .card-title {
+    color: #667eea !important;
+}
+
+/* Hero Section */
+.lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FORMULARIO DE CALIFICACIÓN TRIBUTARIA
+   ======================================== */
+/* Header del formulario con gradiente */
+.form-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Secciones del formulario */
+.form-section {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.form-section-header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-section-body {
+    padding: 1.5rem;
+}
+
+/* Labels específicos del formulario tributario */
+.form-section .form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Inputs del formulario */
+.form-section .form-control, 
+.form-section .form-select {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.form-section .form-control:focus, 
+.form-section .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+}
+
+.form-section .form-control:disabled {
+    background-color: #f8f9fa;
+}
+
+/* Footer con botones del formulario */
+.footer-actions {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    bottom: 20px;
+    z-index: 100;
+}
+
+/* Grupos de campos */
+.col-form-group {
+    margin-bottom: 1rem;
+}
+
+/* Campo de solo lectura */
+.readonly-field {
+    background-color: #f8f9fa !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+/* Tablet y móviles */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 2rem !important;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+
+    .display-6 {
+        font-size: 1.75rem;
+    }
+
+    /* Botones de acción en móvil */
+    .btn-action {
+        min-width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Filtros apilados en móvil */
+    .filter-section {
+        padding: 1rem;
+    }
+
+    /* Tabla responsive en móvil */
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .table thead th {
+        font-size: 0.75rem;
+    }
+
+    /* Hero section en móvil */
+    .lead {
+        font-size: 1rem;
+    }
+
+    /* Cards de navegación en móvil */
+    .hover-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Formulario tributario en móvil */
+    .form-section-body {
+        padding: 1rem;
+    }
+
+    .form-header {
+        padding: 1rem;
+    }
+
+    .footer-actions {
+        position: relative;
+        bottom: 0;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .card-header h5 {
+        font-size: 1rem;
+    }
+
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .form-section-header {
+        font-size: 0.9rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   ANIMACIONES ADICIONALES
+   ======================================== */
+/* Fade in suave para cards */
+.card {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación para botones al hacer click */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Animación para secciones del formulario */
+.form-section {
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}/* Est
+ilos para Ingreso Tributario */
+.suggestions-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.suggestion-item {
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* Animaciones para mensajes */
+.alert-message {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para campos deshabilitados */
+input:disabled {
+    background-color: #f8f9fa;
+    opacity: 0.6;
+}
+
+/* Spinner personalizado */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Mejoras visuales para factores */
+.form-control-sm {
+    font-size: 0.875rem;
+}
+
+.form-label.small {
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+/* Responsive para campos de factores */
+@media (max-width: 768px) {
+    .row.g-3 .col-md-6 {
+        margin-bottom: 1rem;
+    }
+    
+    .form-label.small {
+        font-size: 0.75rem;
+    }
+}/* Es
+tilos para Modificar Clasificaciones */
+
+/* Campos modificados */
+.field-modified {
+    border-left: 3px solid #ffc107 !important;
+    background-color: #fff3cd !important;
+    transition: all 0.3s ease;
+}
+
+/* Factores sugeridos */
+.factor-suggested {
+    border-left: 3px solid #0d6efd !important;
+    background-color: #cff4fc !important;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { background-color: #cff4fc; }
+    50% { background-color: #b6effb; }
+    100% { background-color: #cff4fc; }
+}
+
+/* Indicador de modificación */
+.modified-indicator {
+    font-size: 0.8rem;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Campos con advertencia */
+.is-warning {
+    border-color: #ffc107;
+    background-color: #fff3cd;
+}
+
+.warning-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: #664d03;
+}
+
+/* Tooltip personalizado */
+.custom-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 1000;
+    max-width: 250px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mensajes flotantes */
+.alert-message {
+    animation: slideInRight 0.3s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Botón guardar deshabilitado */
+button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Secciones de formulario mejoradas */
+.form-section {
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-section-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.form-section-body {
+    padding: 1.5rem;
+    background: #fff;
+}
+
+/* Campos readonly mejorados */
+.readonly-field {
+    background-color: #f8f9fa !important;
+    border-color: #dee2e6;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Grupos de formulario */
+.col-form-group {
+    margin-bottom: 1rem;
+}
+
+.col-form-group .form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Factores con valores no cero */
+input[id^="factor"]:not([value="0.00000000"]):not([value=""]) {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+/* Hover effects para campos editables */
+input:not(.readonly-field):hover {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+}
+
+/* Focus mejorado */
+input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Botones de acción mejorados */
+.footer-actions {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-top: 1px solid #dee2e6;
+    margin-top: 2rem;
+}
+
+.btn-action {
+    min-width: 120px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive mejoras */
+@media (max-width: 768px) {
+    .form-section-body {
+        padding: 1rem;
+    }
+    
+    .col-form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .footer-actions {
+        padding: 1rem;
+    }
+    
+    .btn-action {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .alert-message {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        margin: 1rem;
+        max-width: none !important;
+    }
+}
+
+/* Estados de validación mejorados */
+.is-valid {
+    border-color: #198754;
+    background-color: #d1e7dd;
+}
+
+.is-invalid {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+/* Indicadores de estado */
+.status-indicator {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+}
+
+/* Animación para cambios guardados */
+.saved-animation {
+    animation: savedPulse 1s ease-out;
+}
+
+@keyframes savedPulse {
+    0% { background-color: #d1e7dd; }
+    50% { background-color: #a3d9a4; }
+    100% { background-color: #d1e7dd; }
+}
+
+/* Loading spinner personalizado */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.1em;
+}
+
+/* Mejoras de accesibilidad */
+.form-label:after {
+    content: "";
+}
+
+.form-control:focus {
+    outline: none;
+}
+
+/* Estilos para campos requeridos */
+.required-field::after {
+    content: " *";
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Grupos de factores */
+.factor-group {
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #fafafa;
+}
+
+.factor-group-title {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}/* Estilos 
+para Carga de Archivos */
+
+/* Zona de drag and drop */
+.drag-highlight {
+    background-color: #e3f2fd !important;
+    border: 2px dashed #2196f3 !important;
+    border-radius: 8px;
+    position: relative;
+}
+
+.drag-highlight::before {
+    content: "Suelte el archivo aquí";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(33, 150, 243, 0.9);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+/* Información del archivo */
+.archivo-info {
+    border-left: 4px solid #28a745;
+    animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Estadísticas del archivo */
+.estadisticas-archivo {
+    border-left: 4px solid #17a2b8;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tabla de datos mejorada */
+.table-responsive {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table th:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.001);
+    transition: all 0.2s ease;
+}
+
+.table-row-even {
+    background-color: #fafafa;
+}
+
+/* Estados de carga */
+#estadoCarga {
+    border-left: 4px solid #17a2b8;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Input de archivo mejorado */
+#archivoInput {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fafafa;
+    transition: all 0.3s ease;
+}
+
+#archivoInput:hover {
+    border-color: #007bff;
+    background: #f0f8ff;
+}
+
+#archivoInput:focus {
+    border-color: #007bff;
+    background: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Botones de acción mejorados */
+.btn-lg {
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+/* Indicadores de progreso */
+.progress-container {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+}
+
+/* Modal de formato mejorado */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 2rem;
+}
+
+/* Tabla en modal */
+.modal .table {
+    font-size: 0.9rem;
+}
+
+.modal .table th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+/* Alertas personalizadas */
+.alert {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    color: #0c5460;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1e7dd 0%, #badbcc 100%);
+    color: #0f5132;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    color: #664d03;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+    color: #721c24;
+}
+
+/* Iconos en alertas */
+.alert i {
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Animaciones para mensajes */
+.alert {
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Estados de validación para archivos */
+.file-valid {
+    border-color: #28a745 !important;
+    background-color: #d4edda !important;
+}
+
+.file-invalid {
+    border-color: #dc3545 !important;
+    background-color: #f8d7da !important;
+}
+
+/* Spinner de carga personalizado */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tooltips personalizados */
+.custom-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 1000;
+    max-width: 250px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+/* Responsive para carga de archivos */
+@media (max-width: 768px) {
+    .archivo-info,
+    .estadisticas-archivo {
+        margin: 1rem 0;
+    }
+    
+    .estadisticas-archivo .row > div {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.8rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .alert {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        margin: 1rem;
+        max-width: none !important;
+    }
+}
+
+/* Mejoras de accesibilidad */
+.btn:focus,
+input:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Estados deshabilitados */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Indicadores de estado de archivo */
+.file-status {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+.file-status.success {
+    color: #28a745;
+}
+
+.file-status.error {
+    color: #dc3545;
+}
+
+.file-status.processing {
+    color: #007bff;
+    animation: spin 1s linear infinite;
+}
+
+/* Mejoras visuales para tabs */
+.nav-tabs .nav-link {
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+    color: #495057;
+}
+
+.nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border-color: #007bff;
+}
+
+/* Efectos hover para elementos interactivos */
+.table th:hover::after {
+    content: "↕";
+    float: right;
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Animación de carga de datos */
+.loading-data {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading-data::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para validación de datos */
+.validation-error {
+    background-color: #fff5f5;
+    border-left: 4px solid #e53e3e;
+}
+
+.validation-warning {
+    background-color: #fffbf0;
+    border-left: 4px solid #dd6b20;
+}
+
+.validation-success {
+    background-color: #f0fff4;
+    border-left: 4px solid #38a169;
+}/* Estilos 
+para Clasificaciones Tributarias */
+
+/* Sección de filtros */
+.filter-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: -1rem;
+}
+
+/* Filtros de tabla */
+.table-responsive .row {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.table-responsive .form-control-sm {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.table-responsive .form-label.small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.25rem;
+}
+
+/* Tabla de resultados mejorada */
+.table {
+    font-size: 0.9rem;
+}
+
+.table th {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 1rem 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table th:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+}
+
+/* Indicadores de ordenamiento */
+.sort-indicator {
+    font-size: 0.8rem;
+    color: #adb5bd;
+    transition: all 0.2s ease;
+}
+
+.sort-indicator.active {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Filas de registros */
+.registro-fila {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.registro-fila:hover {
+    background-color: #e3f2fd !important;
+    transform: scale(1.001);
+}
+
+.registro-seleccionado {
+    background-color: #bbdefb !important;
+    border-left: 4px solid #2196f3;
+    font-weight: 500;
+}
+
+.registro-con-factor {
+    border-left: 3px solid #28a745;
+}
+
+.registro-par {
+    background-color: #fafafa;
+}
+
+/* Información del registro seleccionado */
+.registro-info {
+    border-left: 4px solid #2196f3;
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botones de acción */
+.btn-action {
+    min-width: 120px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    margin: 0.25rem;
+}
+
+.btn-action:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Paginación mejorada */
+.pagination {
+    margin: 0;
+}
+
+.page-link {
+    border-radius: 6px;
+    margin: 0 2px;
+    font-weight: 500;
+    color: #495057;
+    border: 1px solid #dee2e6;
+}
+
+.page-link:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+    color: #495057;
+}
+
+.page-item.active .page-link {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-color: #007bff;
+    color: white;
+    font-weight: 600;
+}
+
+.page-item.disabled .page-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Loading overlay */
+#loading-overlay {
+    backdrop-filter: blur(2px);
+}
+
+.loading-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.loading-text {
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Modal de opciones */
+.list-group-item {
+    border: none;
+    border-radius: 6px !important;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.list-group-item i {
+    width: 20px;
+    margin-right: 0.75rem;
+}
+
+/* Filtros avanzados */
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.form-check-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Estados de validación */
+.is-valid {
+    border-color: #28a745;
+    background-color: #d4edda;
+}
+
+.is-invalid {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+/* Tooltips para encabezados */
+.table th[title] {
+    position: relative;
+}
+
+.table th[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+/* Responsive mejoras */
+@media (max-width: 1200px) {
+    .table {
+        font-size: 0.8rem;
+    }
+    
+    .btn-action {
+        min-width: 100px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-section {
+        padding: 1rem;
+    }
+    
+    .table-responsive .row {
+        padding: 0.5rem;
+    }
+    
+    .btn-action {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+    }
+    
+    .d-flex.gap-2 {
+        flex-direction: column;
+        gap: 0.5rem !important;
+    }
+    
+    .registro-info {
+        margin: 0.5rem 0;
+        padding: 0.75rem;
+    }
+    
+    .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .page-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Animaciones para cambios de estado */
+.registro-fila {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Estados de carga para tabla */
+.table-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.table-loading tbody::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Indicadores de estado */
+.status-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-procesado {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Mejoras de accesibilidad */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Estilos para campos de búsqueda rápida */
+.search-highlight {
+    background-color: #fff3cd;
+    font-weight: bold;
+}
+
+/* Indicadores de filtros activos */
+.filter-active {
+    border-left: 3px solid #007bff;
+    background-color: #e3f2fd;
+}
+
+.filter-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Estilos para exportación */
+.export-progress {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+}
+
+/* Mejoras visuales para selects */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e");
+}
+
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Estilos para checkboxes */
+.form-check-input {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.form-check-input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Transiciones suaves */
+* {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Estilos para datos numéricos */
+.numeric-cell {
+    font-family: 'Courier New', monospace;
+    text-align: right;
+}
+
+.zero-value {
+    color: #6c757d;
+    font-style: italic;
+}
+
+.positive-value {
+    color: #28a745;
+    font-weight: 500;
+}
+
+.negative-value {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA BIENVENIDA.HTML
+   ======================================== */
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+    background-size: cover;
+}
+
+/* Cards con efecto glassmorphism - Bienvenida */
+.hover-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.hover-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.hover-card:hover::before {
+    left: 100%;
+}
+
+.hover-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Iconos con animación - Bienvenida */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.icon-circle::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0;
+    transform: scale(1);
+    transition: all 0.4s ease;
+}
+
+.hover-card:hover .icon-circle {
+    transform: scale(1.15) rotate(10deg);
+}
+
+.hover-card:hover .icon-circle::after {
+    opacity: 0.3;
+    transform: scale(1.3);
+}
+
+/* Títulos con gradiente - Bienvenida */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-title {
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover .card-title {
+    color: var(--bs-primary) !important;
+    transform: scale(1.05);
+}
+
+/* Info cards mejoradas - Bienvenida */
+.info-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Animación de entrada - Bienvenida */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Badge mejorado - Bienvenida */
+.version-badge {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+}
+
+/* Navbar mejorado - Bienvenida */
+.navbar {
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.navbar.sticky-top {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    padding: 0.7rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+.dropdown-item i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.btn-outline-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Footer mejorado - Bienvenida */
+footer {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+footer .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: color 0.3s ease;
+}
+
+footer .nav-link:hover {
+    color: white !important;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA INICIO DE SESIÓN
+   ======================================== */
+
+/* Body para páginas de login */
+.login-page-body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card de login */
+.login-card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contenedor del logo en login */
+.logo-container {
+    background: white;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Form control focus para login */
+.login-card .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Botón de login */
+.btn-login {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Iconos en inputs de login */
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667eea;
+}
+
+.input-with-icon {
+    padding-left: 45px;
+}
+
+/* Navbar transparente para login */
+.login-navbar {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* Footer transparente para login */
+.login-footer {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.login-footer .nav-link, 
+.login-footer p {
+    color: white !important;
+}
+
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA INICIO DE SESIÓN CORREDOR
+   ======================================== */
+
+/* Body para login corredor */
+.login-corredor-body {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form control focus para login corredor */
+.login-corredor .form-control:focus {
+    border-color: #11998e;
+    box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25);
+}
+
+/* Botón de login corredor */
+.btn-login-corredor {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login-corredor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4);
+}
+
+/* Iconos en inputs de login corredor */
+.input-icon-corredor {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #11998e;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA INICIO DE SESIÓN AUDITOR
+   ======================================== */
+
+/* Body para login auditor */
+.login-auditor-body {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form control focus para login auditor */
+.login-auditor .form-control:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+}
+
+/* Botón de login auditor */
+.btn-login-auditor {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login-auditor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+}
+
+/* Iconos en inputs de login auditor */
+.input-icon-auditor {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4facfe;
+}
+
+/* Alerta de seguridad para auditor */
+.alert-security {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #856404;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA USUARIO_FORM.HTML
+   ======================================== */
+
+/* Body para formulario de usuario */
+.usuario-form-body {
+    background-color: #f8f9fa;
+}
+
+/* Card para formulario de usuario */
+.usuario-form-card {
+    margin-top: 50px;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA PANEL_CORREDOR.HTML
+   ======================================== */
+
+/* Factor crítico */
+.factor-critico {
+    background-color: #fff3cd;
+}
+
+/* Fila expandible */
+.expandible-row {
+    cursor: pointer;
+}
+
+.expandible-row:hover {
+    background-color: #f8f9fa;
+}
+
+/* Detalles de factores */
+.factor-details {
+    background-color: #f8f9fa;
+}
+
+/* Tabla de factores */
+.factor-table {
+    font-size: 0.85rem;
+}
+
+/* Icono de expansión */
+.expand-icon {
+    transition: transform 0.3s ease;
+}
+
+.expand-icon.rotated {
+    transform: rotate(90deg);
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA PANEL_AUDITOR.HTML
+   ======================================== */
+
+/* Card summary con hover */
+.card-summary {
+    transition: transform 0.2s;
+}
+
+.card-summary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,.15) !important;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA PANEL_ADMINISTRADOR.HTML
+   ======================================== */
+
+/* Body para panel administrador */
+.panel-admin-body {
+    padding-top: 20px;
+}
+
+/* Header del panel */
+.panel-header {
+    margin-bottom: 30px;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA MODIFICARCLASIFICACIONES.HTML
+   ======================================== */
+
+/* Variables CSS para modificar clasificaciones */
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #0dcaf0;
+}
+
+/* Card de calificación */
+.calificacion-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.calificacion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.calificacion-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    border-left-color: var(--primary-color);
+}
+
+.calificacion-card:hover::before {
+    opacity: 1;
+}
+
+/* Badge de estado */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Caja de búsqueda */
+.search-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Cards de estadísticas */
+.stats-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.stats-card.success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stats-card.warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stats-card.info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* Números de estadísticas */
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Etiquetas de estadísticas */
+.stats-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-top: 8px;
+}
+
+/* Toggle de vista */
+.view-toggle {
+    background: white;
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.view-toggle .btn {
+    border: none;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.view-toggle .btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Filas de información */
+.info-row {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+/* Botones de acción */
+.action-btn {
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Badge de filtro */
+.filter-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px;
+}
+
+/* Estado vacío */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 5rem;
+    color: #dee2e6;
+    margin-bottom: 20px;
+}
+
+/* Animación fade in up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Vistas de tabla y cards */
+.table-view {
+    display: none;
+}
+
+.table-view.active {
+    display: block;
+}
+
+.card-view.active {
+    display: block;
+}
+
+.card-view {
+    display: none;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA CALIFICACION_DETALLE.HTML
+   ======================================== */
+
+/* Filas de información */
+.info-row {
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 0;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+/* Etiquetas de información */
+.info-label {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Valores de información */
+.info-value {
+    font-size: 1rem;
+    color: #212529;
+}
+
+/* Factor crítico */
+.factor-critico {
+    background-color: #fff3cd;
+}
+
+/* Filas de factores */
+.factor-row {
+    transition: all 0.2s ease;
+}
+
+.factor-row:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* Cards de acción */
+.action-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Cards de estadísticas */
+.stat-card {
+    border-left: 4px solid #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+}
+
+/* Badge extra grande */
+.badge-xl {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Progress bar de 25px */
+.progress-25 {
+    height: 25px;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA CALIFICACION_EDITAR.HTML
+   ======================================== */
+
+/* Sección de formulario */
+.form-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.form-section h6 {
+    color: #0d6efd;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* Campo requerido */
+.required-field::after {
+    content: " *";
+    color: #dc3545;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA CALIFICACION_PASO2_BACKUP.HTML
+   ======================================== */
+
+/* Body con font pequeño */
+.calificacion-paso2-backup-body {
+    font-size: 0.9rem;
+}
+
+/* Etiquetas de factores */
+.factor-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    display: block;
+}
+
+/* Form control pequeño */
+.form-control-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+/* Información del header */
+.header-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.header-info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-info-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.header-info-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Input de factores */
+.factor-input {
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Factor crítico */
+.factor-critico {
+    background-color: #fff3cd;
+}
+/* ========================================
+   ESTILOS ESPECÍFICOS PARA CALIFICACION_PASO2.HTML
+   ======================================== */
+
+/* Wizard de pasos */
+.step-wizard {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.step-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #dee2e6;
+    z-index: -1;
+}
+
+.step-item.active:not(:last-child)::after {
+    background: #0d6efd;
+}
+
+/* Círculo de paso */
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dee2e6;
+    color: #6c757d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.step-item.completed .step-circle {
+    background: #198754;
+    color: white;
+}
+
+.step-item.active .step-circle {
+    background: #0d6efd;
+    color: white;
+}
+
+/* Sección de factores */
+.factor-section {
+    margin-bottom: 30px;
+}
+
+/* Grupo de factores */
+.factor-group {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.factor-group.critical {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+/* Fila de factor */
+.factor-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+/* Etiqueta de factor */
+.factor-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Ayuda de factor */
+.factor-help {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 2px;
+}
+
+/* Indicador de progreso */
+.progress-indicator {
+    position: sticky;
+    top: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Card de información */
+.info-card {
+    background: #e7f3ff;
+    border-left: 4px solid #0d6efd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+/* ========================================
+   CLASES COMUNES PARA TODAS LAS PÁGINAS DE LOGIN
+   ======================================== */
+
+/* Card de login común */
+.login-card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contenedor del logo común */
+.logo-container {
+    background: white;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Input con icono común */
+.input-with-icon {
+    padding-left: 45px;
+}
+
+/* Navbar transparente común */
+.login-navbar {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* Footer transparente común */
+.login-footer {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.login-footer .nav-link, 
+.login-footer p {
+    color: white !important;
+}
+
+/* Iconos en inputs - por defecto (admin) */
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667eea;
+}
+
+/* Botón de login - por defecto (admin) */
+.btn-login {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Wrapper para contraseña */
+.password-wrapper {
+    position: relative;
+}
+
+/* Botón toggle password */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Alerta de seguridad */
+.alert-security {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #856404;
+}
+
+/* ========================================
+   SOBRESCRIBIR ESTILOS PARA CORREDOR
+   ======================================== */
+
+/* Cuando el body tiene la clase login-corredor-body */
+.login-corredor-body .input-icon {
+    color: #11998e;
+}
+
+.login-corredor-body .form-control:focus {
+    border-color: #11998e;
+    box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25);
+}
+
+.login-corredor-body .btn-login {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.login-corredor-body .btn-login:hover {
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4);
+}
+
+/* ========================================
+   SOBRESCRIBIR ESTILOS PARA AUDITOR
+   ======================================== */
+
+/* Cuando el body tiene la clase login-auditor-body */
+.login-auditor-body .input-icon {
+    color: #4facfe;
+}
+
+.login-auditor-body .form-control:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+}
+
+.login-auditor-body .btn-login {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.login-auditor-body .btn-login:hover {
+    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+}
+/* ========================================
+   CLASES COMUNES ADICIONALES
+   ======================================== */
+
+/* Clases que se usan en múltiples archivos */
+.usuario-form-card {
+    margin-top: 50px;
+}
+
+.usuario-form-body {
+    background-color: #f8f9fa;
+}
+
+/* Expandible row para panel corredor */
+.expandible-row {
+    cursor: pointer;
+}
+
+.expandible-row:hover {
+    background-color: #f8f9fa;
+}
+
+/* Factor details */
+.factor-details {
+    background-color: #f8f9fa;
+}
+
+/* Factor table */
+.factor-table {
+    font-size: 0.85rem;
+}
+
+/* Expand icon */
+.expand-icon {
+    transition: transform 0.3s ease;
+}
+
+.expand-icon.rotated {
+    transform: rotate(90deg);
+}
+
+/* Panel admin body */
+.panel-admin-body {
+    padding-top: 20px;
+}
+
+/* Panel header */
+.panel-header {
+    margin-bottom: 30px;
+}
+
+/* Card summary */
+.card-summary {
+    transition: transform 0.2s;
+}
+
+.card-summary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,.15) !important;
+}
+/* ========================================
+   CORRECCIONES ADICIONALES PARA CLASES FALTANTES
+   ======================================== */
+
+/* Asegurar que todas las clases de header-info estén definidas */
+.header-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.header-info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-info-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.header-info-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Factor input */
+.factor-input {
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Factor label */
+.factor-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    display: block;
+}
+
+/* Asegurar que factor-critico esté definido */
+.factor-critico {
+    background-color: #fff3cd;
+}
+
+/* Form section para calificacion_editar */
+.form-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.form-section h6 {
+    color: #0d6efd;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* Required field */
+.required-field::after {
+    content: " *";
+    color: #dc3545;
+}
+
+/* Info row para calificacion_detalle */
+.info-row {
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 0;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: #212529;
+}
+
+/* Factor row */
+.factor-row {
+    transition: all 0.2s ease;
+}
+
+.factor-row:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* Action card */
+.action-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Stat card */
+.stat-card {
+    border-left: 4px solid #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+}
+
+/* Badge xl */
+.badge-xl {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Progress 25 */
+.progress-25 {
+    height: 25px;
+}
+
+/* ========================================
+   CORRECCIÓN FINAL - SOBRESCRIBIR TODAS LAS CLASES NECESARIAS
+   ======================================== */
+
+/* CLASES DE LOGIN - DEFINICIÓN FINAL */
+.login-card {
+    backdrop-filter: blur(10px) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.login-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+.logo-container {
+    background: white !important;
+    border-radius: 50% !important;
+    width: 100px !important;
+    height: 100px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.input-icon {
+    position: absolute !important;
+    left: 15px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #667eea !important;
+}
+
+.input-with-icon {
+    padding-left: 45px !important;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    padding: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+.login-navbar {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.login-footer {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.login-footer .nav-link, 
+.login-footer p {
+    color: white !important;
+}
+
+/* CORREDOR - SOBRESCRIBIR COLORES */
+.login-corredor-body .input-icon {
+    color: #11998e !important;
+}
+
+.login-corredor-body .form-control:focus {
+    border-color: #11998e !important;
+    box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25) !important;
+}
+
+.login-corredor-body .btn-login {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+}
+
+.login-corredor-body .btn-login:hover {
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4) !important;
+}
+
+/* AUDITOR - SOBRESCRIBIR COLORES */
+.login-auditor-body .input-icon {
+    color: #4facfe !important;
+}
+
+.login-auditor-body .form-control:focus {
+    border-color: #4facfe !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25) !important;
+}
+
+.login-auditor-body .btn-login {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+}
+
+.login-auditor-body .btn-login:hover {
+    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4) !important;
+}
+
+/* ADMIN - BODY BACKGROUND */
+.login-page-body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.login-corredor-body {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.login-auditor-body {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* OTRAS CLASES IMPORTANTES */
+.factor-critico {
+    background-color: #fff3cd !important;
+}
+
+.calificacion-paso2-backup-body {
+    font-size: 0.9rem !important;
+}
+
+.usuario-form-body {
+    background-color: #f8f9fa !important;
+}
+
+.usuario-form-card {
+    margin-top: 50px !important;
+}
+
+.panel-admin-body {
+    padding-top: 20px !important;
+}
+
+.alert-security {
+    background: rgba(255, 193, 7, 0.1) !important;
+    border: 1px solid rgba(255, 193, 7, 0.3) !important;
+    color: #856404 !important;
+}
+
+.toggle-password {
+    position: absolute !important;
+    right: 15px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    font-size: 1.2rem !important;
+}
+/* ========================================
+   CLASES ADICIONALES PARA ELEMENTOS INLINE CORREGIDOS
+   ======================================== */
+
+/* Título de login */
+.login-title {
+    color: #667eea !important;
+}
+
+.login-corredor-body .login-title {
+    color: #11998e !important;
+}
+
+.login-auditor-body .login-title {
+    color: #4facfe !important;
+}
+
+/* Icono del logo en login */
+.login-logo-icon {
+    font-size: 3rem !important;
+    color: #667eea !important;
+}
+
+.login-corredor-body .login-logo-icon {
+    color: #11998e !important;
+}
+
+.login-auditor-body .login-logo-icon {
+    color: #4facfe !important;
+}
+
+/* Input de contraseña con padding */
+.password-input {
+    padding-right: 45px !important;
+}
+/* ========================================
+   CLASES PARA ELEMENTOS DE REGISTRO Y PANELES
+   ======================================== */
+
+/* Contenedor de registro */
+.registro-container {
+    min-height: 100vh !important;
+    padding: 2rem 0 !important;
+}
+
+/* Círculo de icono en registro */
+.registro-icon-circle {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Input de búsqueda en admin */
+.search-input-admin {
+    width: 250px !important;
+}
+
+/* Formulario inline */
+.inline-form {
+    display: inline !important;
+}
+
+/* Estilos para bienvenida */
+.hero-container {
+    z-index: 1 !important;
+}
+
+.hero-description {
+    font-size: 1.25rem !important;
+    opacity: 0.95 !important;
+}
+
+.hero-logo-container {
+    animation-delay: 0.2s !important;
+}
+
+.hero-logo-img {
+    max-width: 350px !important;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3)) !important;
+}
+
+.hero-divider {
+    height: 4px !important;
+    width: 100px !important;
+    background: linear-gradient(90deg, #667eea, #764ba2) !important;
+    border-radius: 2px !important;
+}
+
+.search-input-hero {
+    min-width: 200px !important;
+}
+
+/* Iconos de cards */
+.card-icon-purple {
+    background-color: rgba(111, 66, 193, 0.1) !important;
+}
+
+.card-icon-purple i {
+    color: #6f42c1 !important;
+}
+
+/* Imágenes de info cards */
+.info-card-img {
+    max-height: 250px !important;
+    object-fit: contain !important;
+}
+
+.info-card-img-cover {
+    max-height: 250px !important;
+    object-fit: cover !important;
+}
+
+/* Estilos para panel corredor */
+.table-header-narrow {
+    width: 50px !important;
+}
+
+.table-header-extra-narrow {
+    width: 40px !important;
+}
+
+.factor-details-row {
+    display: none !important;
+}
+
+/* Estilos para panel auditor */
+.log-timestamp {
+    white-space: nowrap !important;
+}
+/* ========================================
+   CLASES AGREGADAS POR AUTOFIX
+   ======================================== */
+
+/* Título de login */
+.login-title {
+    color: #667eea !important;
+}
+
+/* Icono del logo en login */
+.login-logo-icon {
+    font-size: 3rem !important;
+}
+
+/* Colores específicos para cada tipo de login */
+.login-corredor-body .login-logo-icon {
+    color: #11998e !important;
+}
+
+.login-corredor-body .login-title {
+    color: #11998e !important;
+}
+
+.login-auditor-body .login-logo-icon {
+    color: #4facfe !important;
+}
+
+.login-auditor-body .login-title {
+    color: #4facfe !important;
+}
+
+.login-page-body .login-title {
+    color: #667eea !important;
+}
+/* ========================================
+   CLASES PARA ELEMENTOS CON ESTILOS INLINE RESTANTES
+   ======================================== */
+
+/* Header con gradiente */
+.bg-gradient-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Info calificación oculta */
+.info-calificacion-hidden {
+    display: none !important;
+}
+
+/* Anchos de columnas de tabla */
+.col-width-30 {
+    width: 30% !important;
+}
+
+.col-width-25 {
+    width: 25% !important;
+}
+
+.col-width-15 {
+    width: 15% !important;
+}
+
+/* Código con scroll */
+.code-block {
+    overflow-x: auto !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 0.85rem !important;
+}
+
+/* Input group text con ancho mínimo */
+.input-group-text-min {
+    min-width: 120px !important;
+}
+
+/* Progress bar altura */
+.progress-height-20 {
+    height: 20px !important;
+}
+
+.progress-height-10 {
+    height: 10px !important;
+}
+
+/* Progress bar width 0 */
+.progress-width-0 {
+    width: 0% !important;
+}
+
+/* Alert con font pequeño */
+.alert-small-font {
+    font-size: 0.9rem !important;
+}
+
+/* Badge crítico pequeño */
+.badge-critico-small {
+    font-size: 0.65rem !important;
+}
+
+/* Resultado cálculo oculto */
+.resultado-calculo-hidden {
+    display: none !important;
+}
+/* ========================================
+   ESTILOS PARA PÁGINAS DE REGISTRO
+   ======================================== */
+
+/* Header específico para auditor */
+.auditor-header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+}
+
+/* Contenedor de registro */
+.registro-container {
+    min-height: calc(100vh - 200px) !important;
+    padding: 2rem 0 !important;
+}
+
+/* Card de registro */
+.registro-card {
+    backdrop-filter: blur(10px) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.registro-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+/* Logo container para registro */
+.registro-logo-container {
+    background: white !important;
+    border-radius: 50% !important;
+    width: 80px !important;
+    height: 80px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 20px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Título de registro */
+.registro-title {
+    color: #495057 !important;
+    font-weight: 700 !important;
+}
+
+/* Formulario de registro */
+.registro-form .form-control {
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.registro-form .form-control:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15) !important;
+}
+
+/* Botón de registro */
+.btn-registro {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%) !important;
+    border: none !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-registro:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.3) !important;
+}
+
+/* Específico para corredor */
+.corredor-page .btn-registro {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+}
+
+.corredor-page .btn-registro:hover {
+    box-shadow: 0 8px 20px rgba(17, 153, 142, 0.3) !important;
+}
+
+/* Específico para auditor */
+.auditor-page .btn-registro {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+}
+
+.auditor-page .btn-registro:hover {
+    box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3) !important;
+}
+/* ========================================
+   OPTIMIZACIÓN FINAL - CLASES PARA ESTILOS INLINE RESTANTES
+   ======================================== */
+
+/* Anchos de columnas específicos */
+.table-col-15 {
+    width: 15% !important;
+}
+
+.table-col-25 {
+    width: 25% !important;
+}
+
+.table-col-30 {
+    width: 30% !important;
+}
+
+/* Elementos ocultos por defecto */
+.hidden-by-default {
+    display: none !important;
+}
+
+/* Progress bars con alturas específicas */
+.progress-h-10 {
+    height: 10px !important;
+}
+
+.progress-h-20 {
+    height: 20px !important;
+}
+
+/* Progress bar con ancho inicial 0 */
+.progress-w-0 {
+    width: 0% !important;
+}
+
+/* Input group con ancho mínimo */
+.input-group-min-120 {
+    min-width: 120px !important;
+}
+
+/* Badge con font pequeño */
+.badge-xs {
+    font-size: 0.65rem !important;
+}
+
+/* Bloque de código con scroll */
+.code-scroll-block {
+    overflow-x: auto !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 0.85rem !important;
+}
+
+/* Alert con font pequeño */
+.alert-xs-font {
+    font-size: 0.9rem !important;
+}
+/* ========================================
+   OPTIMIZACIÓN FINAL COMPLETADA
+   ======================================== */
+
+/* ========================================
+   SECCIONES AGRUPADAS - BIENVENIDA
+   ======================================== */
+/* Estilos para las secciones agrupadas */
+.section-group {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.section-group h3 {
+    position: relative;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.section-group h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, currentColor, transparent);
+    border-radius: 2px;
+}
+
+/* Iconos de sección */
+.section-group h3 i {
+    margin-right: 0.5rem;
+    font-size: 1.2em;
+}
+
+/* Cards dentro de secciones agrupadas */
+.section-group .hover-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.section-group .hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    border-color: rgba(0,0,0,0.12);
+}
+
+/* Colores específicos para cada sección */
+.section-monto {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+    border-left: 4px solid #ffc107;
+}
+
+.section-factor {
+    background: linear-gradient(135deg, #d1ecf1 0%, #ffffff 100%);
+    border-left: 4px solid #17a2b8;
+}
+
+.section-herramientas {
+    background: linear-gradient(135deg, #f8d7da 0%, #ffffff 100%);
+    border-left: 4px solid #6c757d;
+}
+
+/* Responsive para secciones */
+@media (max-width: 768px) {
+    .section-group {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-group h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ========================================
+   HERO SECTION CON NAVBAR FIJO
+   ======================================== */
+/* Ajustar la sección hero para el navbar fijo */
+.hero-section {
+    margin-top: 0 !important;
+    padding-top: 2rem !important;
+}
+
+/* Asegurar que el contenido principal no se superponga */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ajustes para el contenido principal */
+main, .main-content {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Corrección para dropdowns en navbar fijo */
+.navbar-nav .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    z-index: 1031 !important;
+    margin-top: 0 !important;
+}
+
+/* Asegurar que los modales aparezcan por encima del navbar */
+.modal {
+    z-index: 1050 !important;
+}
+
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+/* Smooth scroll con offset para navbar fijo */
+html {
+    scroll-padding-top: 80px;
+}
+
+/* Ajustes responsive para navbar fijo */
+@media (max-width: 767.98px) {
+    body {
+        padding-top: 65px;
+    }
+    
+    .hero-section {
+        padding-top: 1.5rem !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .navbar-brand img {
+        height: 35px;
+    }
+}

@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+    <title>{{ titulo }} - NUAM</title>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="d-flex align-items-center ms-auto">
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 flex-grow-1">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white p-4 rounded-top-4">
+                <h2 class="h3 mb-0">{{ titulo }}</h2>
+                <div class="small">
+                    **Instrumento:** {{ calificacion.instrumento }} | **Ejercicio:** {{ calificacion.ejercicio }} | **Emisor:** {{ calificacion.emisor }}
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                        
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">{{ titulo }}</h5>
+                            </div>
+                            <div class="card-body">
+                                
+                                <fieldset class="border p-3 mb-4">
+                                    <legend class="float-none w-auto px-2 fs-6">Datos de la Calificación</legend>
+                                    <div class="row g-3">
+                                        {% for field in calificacion_form %} 
+                                            <div class="col-md-6 mb-3">
+                                                <label for="{{ field.id_for_label }}" class="form-label fw-bold">{{ field.label }}</label>
+                                                {{ field }} 
+                                                {% if field.errors %}
+                                                    <div class="invalid-feedback d-block">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="border p-3">
+                                    <legend class="float-none w-auto px-2 fs-6">Factores de Calificación (29 Factores)</legend>
+                                    
+                                    {{ factor_formset.management_form }}
+                                    
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th class="table-col-25">Nombre</th>
+                                                    <th>Valor</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for form in factor_formset %}
+                                                <tr>
+                                                    <td>
+                                                        {{ form.id }} 
+                                                        {{ form.nombre }} 
+                                                        <span class="fw-bold">{{ form.nombre.value }}</span>
+                                                    </td>
+                                                    <td>
+                                                        {{ form.valor }}
+                                                        {% if form.valor.errors %}
+                                                            <div class="invalid-feedback d-block">{{ form.valor.errors }}</div>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </fieldset>
+
+                            </div>
+                            <div class="card-footer d-flex justify-content-end gap-3">
+                                <button type="reset" class="btn btn-secondary btn-lg px-5" id="btnCancelar">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg px-5" id="submitButton">
+                                    <i class="bi bi-save"></i> Ingresar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <button type="submit" class="btn btn-success btn-lg px-5">
+                            <i class="bi bi-save"></i> GUARDAR CAMBIOS
+                        </button>
+                        <a href="{% url 'PanelCorredor' %}" class="btn btn-secondary btn-lg px-5">
+                            <i class="bi bi-x-circle"></i> CANCELAR
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

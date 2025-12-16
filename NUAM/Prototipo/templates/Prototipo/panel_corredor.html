@@ -1,0 +1,630 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Calificaciones Tributarias - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'PanelCorredor' %}">NUAM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <span class="nav-link text-white">
+                            <i class="bi bi-person-circle"></i> {{ request.user.nombre }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'CerrarSesion' %}">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                <h1 class="display-6 fw-bold text-primary">Calificaciones Tributarias</h1>
+                <p class="text-muted">Gestión y consulta de calificaciones tributarias del mercado</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <!-- Card de Filtros -->
+        <div class="card shadow-lg border-0 rounded-3 mb-4">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-funnel"></i> Filtros de Búsqueda
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="filter-section">
+                    <form method="get" action="{% url 'PanelCorredor' %}" id="filtrosForm">
+                        <div class="row g-3 mb-3">
+                            {% if total_pendientes > 0 %}
+                                <div class="container mt-3">
+                                    <div class="alert alert-warning border-0 shadow-sm" role="alert">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                        <strong>Tienes {{ total_pendientes }} calificación{{ total_pendientes|pluralize:"es" }} pendiente{{ total_pendientes|pluralize }} de completar.</strong>
+                                        Haz clic en "Continuar" para completar los factores.
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <!-- Mercado -->
+                            <div class="col-md-3">
+                                <label for="mercado" class="form-label fw-semibold">Mercado</label>
+                                <select class="form-select" id="mercado" name="mercado">
+                                    <option value="">Todos</option>
+                                    <option value="RF" {% if request.GET.mercado == 'RF' %}selected{% endif %}>Renta Fija</option>
+                                    <option value="RV" {% if request.GET.mercado == 'RV' %}selected{% endif %}>Renta Variable</option>
+                                    <option value="OT" {% if request.GET.mercado == 'OT' %}selected{% endif %}>Otros</option>
+                                </select>
+                            </div>
+
+                            <!-- Ejercicio (Año) -->
+                            <div class="col-md-3">
+                                <label for="ejercicio" class="form-label fw-semibold">Ejercicio</label>
+                                <select class="form-select" id="ejercicio" name="ejercicio">
+                                    <option value="">Todos</option>
+                                    {% for ano in años_ejercicio %}
+                                    <option value="{{ ano }}" {% if request.GET.ejercicio == ano|stringformat:"s" %}selected{% endif %}>{{ ano }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="col-md-3">
+                                <label for="estado" class="form-label fw-semibold">Estado</label>
+                                <select class="form-select" id="estado" name="estado">
+                                    <option value="">Todos</option>
+                                    <option value="Pendiente" {% if request.GET.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                                    <option value="Completa" {% if request.GET.estado == 'Completa' %}selected{% endif %}>Completa</option>
+                                    <option value="Rechazada" {% if request.GET.estado == 'Rechazada' %}selected{% endif %}>Rechazada</option>
+                                </select>
+                            </div>
+
+                            <!-- Búsqueda de texto -->
+                            <div class="col-md-3">
+                                <label for="q" class="form-label fw-semibold">Buscar</label>
+                                <input type="text" class="form-control" id="q" name="q" 
+                                       placeholder="Instrumento o Emisor" value="{{ request.GET.q }}">
+                            </div>
+                        </div>
+
+                        <!-- Botones de búsqueda -->
+                        <div class="row mt-4">
+                            <div class="col-md-12 text-end">
+                                <a href="{% url 'PanelCorredor' %}" class="btn btn-outline-secondary btn-lg me-2">
+                                    <i class="bi bi-x-circle"></i> LIMPIAR
+                                </a>
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-search"></i> BUSCAR
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de Resultados -->
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-secondary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-table"></i> Mis Calificaciones ({{ page_obj.paginator.count }} registros)
+                </h5>
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Tabla de Resultados -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold small text-center table-header-narrow">
+                                    <input type="checkbox" id="selectAll" class="form-check-input">
+                                </th>
+                                <th class="fw-semibold small table-header-extra-narrow"></th>
+                                <th class="fw-semibold small">ID</th>
+                                <th class="fw-semibold small">Ejercicio</th>
+                                <th class="fw-semibold small">Instrumento</th>
+                                <th class="fw-semibold small">Descripción</th>
+                                <th class="fw-semibold small">Mercado</th>
+                                <th class="fw-semibold small">Secuencia</th>
+                                <th class="fw-semibold small">Fecha Pago</th>
+                                <th class="fw-semibold small">Estado</th>
+                                <th class="fw-semibold small">Fecha Creación</th>
+                                <th class="fw-semibold small text-center">usuario_creador</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaResultados">
+                            {% if object_list %}
+                                {% for calificacion in object_list %}
+                                <!-- Fila Principal -->
+                               <tr class="expandible-row" data-calificacion-id="{{ calificacion.pk }}">
+                                    <td class="text-center" onclick="event.stopPropagation();">
+                                        <input type="checkbox" class="form-check-input row-checkbox" 
+                                               value="{{ calificacion.pk }}">
+                                    </td>
+                                    <td class="text-center">
+                                        <i class="bi bi-chevron-right expand-icon" id="icon-{{ calificacion.pk }}"></i>
+                                    </td>
+                                    <td class="small">#{{ calificacion.pk }}</td>
+                                    <td class="small">{{ calificacion.ejercicio }}</td>
+                                    <td class="small fw-semibold">{{ calificacion.instrumento }}</td>
+                                    <td class="small">{{ calificacion.descripcion|truncatewords:3 }}</td>
+                                    <td class="small">{{ calificacion.get_mercado_display }}</td>
+                                    <td class="small">{{ calificacion.secuencia }}</td>
+                                    <td class="small">{{ calificacion.fecha_pago|date:"d/m/Y" }}</td>
+                                    <td class="small">
+                                        {% if calificacion.estado == 'Pendiente' %}
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        {% elif calificacion.estado == 'Completa' %}
+                                            <span class="badge bg-success">Completa</span>
+                                        {% elif calificacion.estado == 'Rechazada' %}
+                                            <span class="badge bg-danger">Rechazada</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ calificacion.estado }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="small">{{ calificacion.fecha_creacion|date:"d/m/Y" }}</td>
+                                    <td class="small fw-semibold">{{ calificacion.usuario_creador }}</td>
+                                    <td class="text-center" onclick="event.stopPropagation();">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            {% if calificacion.estado == 'Pendiente' %}
+                                            <a href="{% url 'calificacion_continuar' calificacion.pk %}" 
+                                            class="btn btn-warning btn-sm" title="Continuar">
+                                                <i class="bi bi-play-circle"></i>
+                                            </a>
+                                            {% endif %}
+                                            {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+                                            <a href="{% url 'calificacion_editar' calificacion.pk %}" 
+                                            class="btn btn-primary btn-sm" title="Editar">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            {% endif %}
+                                            {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+                                            <form method="post" action="{% url 'calificacion_eliminar' calificacion.pk %}" 
+                                                class="inline-form" 
+                                                onsubmit="return confirm('¿Eliminar esta calificación?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Fila Expandible con Factores -->
+                                <tr id="factores-{{ calificacion.pk }}" class="factor-details factor-details-row">
+                                    <td colspan="12" class="p-0">
+                                        <div class="p-4 bg-light">
+                                            <h6 class="fw-bold text-primary mb-3">
+                                                <i class="bi bi-list-ol"></i> Factores Tributarios (30 factores)
+                                            </h6>
+                                            
+                                            <!-- Resumen -->
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <div class="alert alert-warning mb-0">
+                                                        <small class="d-block fw-bold">Suma Factores Críticos (8-19)</small>
+                                                        <span class="fs-5" id="suma-criticos-{{ calificacion.pk }}">Cargando...</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="alert alert-info mb-0">
+                                                        <small class="d-block fw-bold">Suma Total</small>
+                                                        <span class="fs-5" id="suma-total-{{ calificacion.pk }}">Cargando...</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="alert alert-secondary mb-0">
+                                                        <small class="d-block fw-bold">Validación</small>
+                                                        <span id="validacion-{{ calificacion.pk }}">Cargando...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Tabla de Factores -->
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6 class="fw-bold text-warning">
+                                                        <i class="bi bi-exclamation-triangle"></i> Factores Críticos (8-19)
+                                                    </h6>
+                                                    <div class="table-responsive">
+                                                        <table class="table table-sm table-bordered factor-table">
+                                                            <thead class="table-warning">
+                                                                <tr>
+                                                                    <th>Factor</th>
+                                                                    <th>Valor</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="factores-criticos-{{ calificacion.pk }}">
+                                                                <tr>
+                                                                    <td colspan="2" class="text-center">
+                                                                        <div class="spinner-border spinner-border-sm" role="status">
+                                                                            <span class="visually-hidden">Cargando...</span>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6 class="fw-bold text-primary">
+                                                        <i class="bi bi-plus-circle"></i> Factores Complementarios (20-37)
+                                                    </h6>
+                                                    <div class="table-responsive">
+                                                        <table class="table table-sm table-bordered factor-table">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th>Factor</th>
+                                                                    <th>Valor</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="factores-complementarios-{{ calificacion.pk }}">
+                                                                <tr>
+                                                                    <td colspan="2" class="text-center">
+                                                                        <div class="spinner-border spinner-border-sm" role="status">
+                                                                            <span class="visually-hidden">Cargando...</span>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="12" class="text-muted py-5 text-center">
+                                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                        <span class="fs-5">No hay registros</span>
+                                        <br>
+                                        <small>No se encontraron calificaciones con los filtros aplicados</small>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paginación -->
+                {% if is_paginated %}
+                <nav aria-label="Navegación de páginas" class="mt-3">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                            <a class="page-link" href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">«</a>
+                        </li>
+                        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                            {% if page_obj.has_previous %}
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">‹</a>
+                            {% else %}
+                            <span class="page-link">‹</span>
+                            {% endif %}
+                        </li>
+                        <li class="page-item active">
+                            <span class="page-link">{{ page_obj.number }}</span>
+                        </li>
+                        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                            {% if page_obj.has_next %}
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">›</a>
+                            {% else %}
+                            <span class="page-link">›</span>
+                            {% endif %}
+                        </li>
+                        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.mercado %}&mercado={{ request.GET.mercado }}{% endif %}{% if request.GET.ejercicio %}&ejercicio={{ request.GET.ejercicio }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">»</a>
+                        </li>
+                    </ul>
+                    <p class="text-center text-muted small">
+                        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }} 
+                        ({{ page_obj.paginator.count }} registros totales)
+                    </p>
+                </nav>
+                {% endif %}
+
+                <!-- Botones de Acción -->
+                <div class="d-flex justify-content-between flex-wrap gap-2 mt-4 pt-3 border-top">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'calificacion_crear_paso1' %}" class="btn btn-primary btn-action">
+                             <i class="bi bi-file-earmark-plus"></i> NUEVO INGRESO
+                        </a>
+                        {% if calificacion.estado == 'Pendiente' or calificacion.estado == 'Rechazada' %}
+                        <a href="{% url 'calificacion_editar' calificacion.pk %}" 
+                        class="btn btn-primary btn-sm" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% endif %}
+                        <button class="btn btn-danger btn-action" type="button" onclick="eliminarSeleccionado()" disabled id="btnEliminar">
+                            <i class="bi bi-trash"></i> ELIMINAR
+                        </button>
+                        <button class="btn btn-info btn-action text-white" type="button" onclick="copiarSeleccionado()" disabled id="btnCopiar">
+                            <i class="bi bi-files"></i> COPIAR
+                        </button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'CargaArchivo' %}" class="btn btn-success btn-action">
+                            <i class="bi bi-file-earmark-arrow-up"></i> CARGA X FACTOR
+                        </a>
+                        <a href="{% url 'CargaPorMonto' %}" class="btn btn-success btn-action">
+                            <i class="bi bi-cash-stack"></i> CARGA X MONTO
+                        </a>
+                        <button class="btn btn-secondary btn-action" type="button" onclick="mostrarOpciones()">
+                            <i class="bi bi-gear"></i> OPCIONES
+                        </button>
+                    </div>                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+56223993000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        // Variable para rastrear qué filas están expandidas
+        const expandedRows = new Set();
+
+        // Función para toggle de factores
+        function toggleFactores(calificacionId) {
+            const factoresRow = document.getElementById(`factores-${calificacionId}`);
+            const icon = document.getElementById(`icon-${calificacionId}`);
+            
+            if (factoresRow.style.display === 'none') {
+                // Expandir
+                factoresRow.style.display = 'table-row';
+                icon.classList.add('rotated');
+                
+                // Cargar factores si no se han cargado
+                if (!expandedRows.has(calificacionId)) {
+                    cargarFactores(calificacionId);
+                    expandedRows.add(calificacionId);
+                }
+            } else {
+                // Colapsar
+                factoresRow.style.display = 'none';
+                icon.classList.remove('rotated');
+            }
+        }
+
+        // Función para cargar factores via AJAX
+        function cargarFactores(calificacionId) {
+            fetch(`/Prototipo/calificacion/${calificacionId}/factores/`)
+                .then(response => response.json())
+                .then(data => {
+                    mostrarFactores(calificacionId, data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById(`factores-criticos-${calificacionId}`).innerHTML = 
+                        '<tr><td colspan="2" class="text-danger">Error al cargar factores</td></tr>';
+                });
+        }
+
+        function mostrarFactores(calificacionId, data) {
+            // Factores críticos (8-19)
+            let htmlCriticos = '';
+            data.factores_criticos.forEach(factor => {
+                htmlCriticos += `
+                    <tr class="factor-critico">
+                        <td class="fw-semibold">${factor.nombre}</td>
+                        <td class="font-monospace">${parseFloat(factor.valor).toFixed(8)}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById(`factores-criticos-${calificacionId}`).innerHTML = htmlCriticos;
+
+            // Factores complementarios (20-37)
+            let htmlComplementarios = '';
+            data.factores_complementarios.forEach(factor => {
+                htmlComplementarios += `
+                    <tr>
+                        <td class="fw-semibold">${factor.nombre}</td>
+                        <td class="font-monospace">${parseFloat(factor.valor).toFixed(8)}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById(`factores-complementarios-${calificacionId}`).innerHTML = htmlComplementarios;
+
+            // Actualizar resumen
+            document.getElementById(`suma-criticos-${calificacionId}`).textContent = 
+                parseFloat(data.suma_criticos).toFixed(8);
+            document.getElementById(`suma-total-${calificacionId}`).textContent = 
+                parseFloat(data.suma_total).toFixed(8);
+            
+            const validacionHtml = data.es_valido 
+                ? '<span class="badge bg-success">✓ Válido (≤ 1.0)</span>'
+                : '<span class="badge bg-danger">✗ Excede límite</span>';
+            document.getElementById(`validacion-${calificacionId}`).innerHTML = validacionHtml;
+        }
+
+        // Funcionalidad de checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectAll = document.getElementById('selectAll');
+            const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+            const btnModificar = document.getElementById('btnModificar');
+            const btnEliminar = document.getElementById('btnEliminar');
+            const btnCopiar = document.getElementById('btnCopiar');
+
+            if (selectAll) {
+                selectAll.addEventListener('change', function() {
+                    rowCheckboxes.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                    });
+                    actualizarBotones();
+                });
+            }
+
+            rowCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', actualizarBotones);
+            });
+
+            function actualizarBotones() {
+                const seleccionados = document.querySelectorAll('.row-checkbox:checked');
+                const cantidad = seleccionados.length;
+
+                if (btnModificar) btnModificar.disabled = cantidad !== 1;
+                if (btnEliminar) btnEliminar.disabled = cantidad === 0;
+                if (btnCopiar) btnCopiar.disabled = cantidad !== 1;
+            }
+
+            // Auto-dismiss alerts
+            setTimeout(function() {
+                const alerts = document.querySelectorAll('.alert-dismissible');
+                alerts.forEach(alert => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+
+            document.querySelectorAll('.expandible-row').forEach(row => {
+                row.addEventListener('click', function(e) {
+                    // No expandir si se hace click en checkbox o botones
+                    if (e.target.closest('.row-checkbox') || e.target.closest('.btn-group')) {
+                        return;
+                    }
+                    
+                    const calificacionId = this.getAttribute('data-calificacion-id');
+                    toggleFactores(calificacionId);
+                });
+            });
+        });
+
+        function modificarSeleccionado() {
+            const seleccionado = document.querySelector('.row-checkbox:checked');
+            if (seleccionado) {
+                const id = seleccionado.value;
+                window.location.href = `/Prototipo/calificacion/crear/paso2/${id}/`;
+            }
+        }
+
+        function eliminarSeleccionado() {
+            const seleccionados = document.querySelectorAll('.row-checkbox:checked');
+            if (seleccionados.length > 0 && confirm('¿Está seguro de eliminar las calificaciones seleccionadas?')) {
+                alert('Funcionalidad de eliminación pendiente de implementar');
+            }
+        }
+
+        function copiarSeleccionado() {
+            const seleccionado = document.querySelector('.row-checkbox:checked');
+            if (seleccionado) {
+                const id = seleccionado.value;
+                window.location.href = `{% url 'calificacion_crear_paso1' %}?copiar_id=${id}`;
+            }
+        }
+
+        function mostrarOpciones() {
+            // Crear modal de opciones
+            const modalHtml = `
+                <div class="modal fade" id="modalOpciones" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-gear"></i> Opciones
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="list-group">
+                                    <a href="{% url 'IngresoManualMonto' %}" class="list-group-item list-group-item-action">
+                                        <i class="bi bi-cash-coin text-warning"></i> Ingreso Manual por Monto
+                                    </a>
+                                    <a href="{% url 'VisualizarTributaria' %}" class="list-group-item list-group-item-action">
+                                        <i class="bi bi-eye text-info"></i> Visualizar Todas las Calificaciones
+                                    </a>
+                                    <a href="{% url 'ClasificacionesTributarias' %}" class="list-group-item list-group-item-action">
+                                        <i class="bi bi-table text-primary"></i> Calificaciones Detalle
+                                    </a>
+                                    <button type="button" class="list-group-item list-group-item-action" onclick="exportarExcel()">
+                                        <i class="bi bi-file-earmark-excel text-success"></i> Exportar a Excel
+                                    </button>
+                                    <button type="button" class="list-group-item list-group-item-action" onclick="exportarPDF()">
+                                        <i class="bi bi-file-earmark-pdf text-danger"></i> Exportar a PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remover modal anterior si existe
+            const modalAnterior = document.getElementById('modalOpciones');
+            if (modalAnterior) {
+                modalAnterior.remove();
+            }
+            
+            // Agregar modal al DOM
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            // Mostrar modal
+            const modal = new bootstrap.Modal(document.getElementById('modalOpciones'));
+            modal.show();
+        }
+
+        function exportarExcel() {
+            alert('Funcionalidad de exportación a Excel en desarrollo');
+            // Aquí se implementaría la exportación
+        }
+
+        function exportarPDF() {
+            alert('Funcionalidad de exportación a PDF en desarrollo');
+            // Aquí se implementaría la exportación
+        }
+
+    </script>
+</body>
+</html>

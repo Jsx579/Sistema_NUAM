@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <title>Test de Botones - NUAM</title>
+</head>
+<body class="bg-light p-5">
+    <div class="container">
+        <h1 class="mb-4">🧪 Prueba de Botones de Calificaciones</h1>
+        
+        <div class="alert alert-info">
+            <strong>Instrucciones:</strong>
+            <ol>
+                <li>Asegúrate de tener al menos una calificación en la base de datos</li>
+                <li>Haz clic en cada botón para probar la navegación</li>
+                <li>Si ves un error 404, las URLs no están configuradas</li>
+                <li>Si no pasa nada, hay un problema con JavaScript</li>
+            </ol>
+        </div>
+
+        {% if calificaciones %}
+            {% for cal in calificaciones %}
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <h5>Calificación #{{ cal.pk }} - {{ cal.instrumento }}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Estado:</strong> {{ cal.estado }}</p>
+                    <p><strong>Ejercicio:</strong> {{ cal.ejercicio }}</p>
+                    <p><strong>Mercado:</strong> {{ cal.get_mercado_display }}</p>
+                    
+                    <hr>
+                    
+                    <h6>Prueba de Botones:</h6>
+                    
+                    <!-- Botón 1: Ver Detalle -->
+                    <div class="mb-3">
+                        <h6>1. Ver Detalle</h6>
+                        <a href="{% url 'calificacion_detalle' cal.pk %}" class="btn btn-info text-white">
+                            👁️ Ver Detalle (Sin JS)
+                        </a>
+                        <button onclick="window.location.href='{% url 'calificacion_detalle' cal.pk %}'" class="btn btn-info text-white ms-2">
+                            👁️ Ver Detalle (Con onclick)
+                        </button>
+                        <code class="ms-2">URL: {% url 'calificacion_detalle' cal.pk %}</code>
+                    </div>
+                    
+                    <!-- Botón 2: Editar Información -->
+                    <div class="mb-3">
+                        <h6>2. Editar Información</h6>
+                        <a href="{% url 'calificacion_editar' cal.pk %}" class="btn btn-warning">
+                            ✏️ Editar Info (Sin JS)
+                        </a>
+                        <button onclick="window.location.href='{% url 'calificacion_editar' cal.pk %}'" class="btn btn-warning ms-2">
+                            ✏️ Editar Info (Con onclick)
+                        </button>
+                        <code class="ms-2">URL: {% url 'calificacion_editar' cal.pk %}</code>
+                    </div>
+                    
+                    <!-- Botón 3: Editar Factores -->
+                    <div class="mb-3">
+                        <h6>3. Editar Factores</h6>
+                        <a href="{% url 'calificacion_editar_paso2' cal.pk %}" class="btn btn-primary">
+                            🧮 Editar Factores (Sin JS)
+                        </a>
+                        <button onclick="window.location.href='{% url 'calificacion_editar_paso2' cal.pk %}'" class="btn btn-primary ms-2">
+                            🧮 Editar Factores (Con onclick)
+                        </button>
+                        <code class="ms-2">URL: {% url 'calificacion_editar_paso2' cal.pk %}</code>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-warning">
+                <strong>⚠️ No hay calificaciones en la base de datos</strong>
+                <p>Crea una calificación primero para probar los botones.</p>
+                <a href="{% url 'calificacion_crear_paso1' %}" class="btn btn-primary">Crear Calificación</a>
+            </div>
+        {% endif %}
+        
+        <hr class="my-4">
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>✅ Checklist de Verificación</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check1">
+                    <label class="form-check-label" for="check1">
+                        Los botones "Sin JS" funcionan (navegan correctamente)
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check2">
+                    <label class="form-check-label" for="check2">
+                        Los botones "Con onclick" funcionan
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check3">
+                    <label class="form-check-label" for="check3">
+                        No hay errores 404
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check4">
+                    <label class="form-check-label" for="check4">
+                        No hay errores de permisos
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{% url 'ModificarClasificaciones' %}" class="btn btn-secondary">← Volver al Listado</a>
+        </div>
+    </div>
+    
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

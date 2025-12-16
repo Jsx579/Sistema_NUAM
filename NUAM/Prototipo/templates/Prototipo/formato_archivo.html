@@ -1,0 +1,549 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'Prototipo/css/styles.css' %}">
+    <title>Formato Archivo de Carga - NUAM</title>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'Bienvenida' %}">
+                <img src="{% static 'Prototipo/svg/6341953_logo_img_patrocinada-convertido-de-png.svg' %}" alt="NUAM Logo" height="40" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="d-flex align-items-center ms-auto">
+                    <a href="{% url 'CargaArchivo' %}" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <a href="{% url 'CerrarSesion' %}" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                <h1 class="display-6 fw-bold text-primary">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Formato Archivo de Carga
+                </h1>
+                <p class="text-muted">Especificación de campos para la carga masiva de datos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-table"></i> Estructura del Archivo
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <!-- Controles superiores -->
+                <div class="p-3 bg-light border-bottom">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" id="searchInput" class="form-control" placeholder="Buscar en la tabla...">
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <button class="btn btn-success btn-sm" onclick="exportarExcel()">
+                                <i class="bi bi-file-earmark-excel"></i> Descargar Plantilla Excel
+                            </button>
+                            <button class="btn btn-info btn-sm text-white" onclick="copiarTabla()">
+                                <i class="bi bi-clipboard"></i> Copiar Tabla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de formato -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle mb-0" id="formatoTabla">
+                        <thead class="table-light sticky-top">
+                            <tr class="text-center">
+                                <th class="fw-semibold">Posición</th>
+                                <th class="fw-semibold">Campo</th>
+                                <th class="fw-semibold">Tipo</th>
+                                <th class="fw-semibold">Largo Campo</th>
+                                <th class="fw-semibold">Decimales</th>
+                                <th class="fw-semibold">Obligatorio</th>
+                                <th class="fw-semibold">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaBody">
+                            <tr>
+                                <td class="text-center">0</td>
+                                <td>EJERCICIO</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">4</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">2024</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">1</td>
+                                <td>MERCADO</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">STRING</span></td>
+                                <td class="text-center">2</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">AC</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">2</td>
+                                <td>NEMO</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">STRING</span></td>
+                                <td class="text-center">40</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">COPEC</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">3</td>
+                                <td>FEC_PAGO</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">STRING</span></td>
+                                <td class="text-center">10</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">30-12-2025</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">4</td>
+                                <td>SEC_EVE</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">10</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">0123456789</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">5</td>
+                                <td>DESCRIPCION</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">STRING</span></td>
+                                <td class="text-center">50</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">DIVIDENDO...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">8</td>
+                                <td>F8-Monto Impto. GC. y/o Adicional...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">9</td>
+                                <td>F9-Monto Impto. GC. y/o Adicional...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">10</td>
+                                <td>F10-Monto Impto. GC. y/o Adicional...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">11</td>
+                                <td>F11-Monto Impto. GC. y/o Adicional...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">12</td>
+                                <td>F12- REX con Tributacion Cumplida...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">13</td>
+                                <td>F13- REX con Tributacion Cumplida...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">14</td>
+                                <td>F14- REX con Tributacion Cumplida...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">15</td>
+                                <td>F15- REX con Tributacion Cumplida...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">16</td>
+                                <td>F16- REX con Tributacion Cumplida...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">17</td>
+                                <td>F17- REX Exenta -Rentas Exentas Im...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">18</td>
+                                <td>F18- REX Exenta -Rentas Exentas de...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">19</td>
+                                <td>F19- REX No Constitutivos -Ingresos...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">20</td>
+                                <td>F20- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">21</td>
+                                <td>F21- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">22</td>
+                                <td>F22- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">23</td>
+                                <td>F23- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">24</td>
+                                <td>F24- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">25</td>
+                                <td>F25- Acum desde 01012017 Ren Afe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">26</td>
+                                <td>F26- Acum desde 01012017 Ren Exe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">27</td>
+                                <td>F27- Acum desde 01012017 Ren Exe...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">28</td>
+                                <td>F28- Acum desde 01012017 Credito...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">29</td>
+                                <td>F29- Acum hasta 31122016 Ren Afec...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">30</td>
+                                <td>F30- Acum hasta 31122016 Ren Afec...</td>
+                                <td class="text-center"><span class="badge bg-info">NUMBER</span></td>
+                                <td class="text-center">16</td>
+                                <td class="text-center">4</td>
+                                <td class="text-center"><i class="bi bi-check-circle text-success"></i></td>
+                                <td class="text-muted">123456789...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplo Visual del CSV -->
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-file-earmark-text"></i> Ejemplo de Archivo CSV
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">
+                    <i class="bi bi-info-circle"></i> Así debe verse tu archivo CSV. Copia este ejemplo y modifica los valores según tus datos.
+                </p>
+                
+                <div class="bg-dark text-light p-3 rounded code-scroll-block">
+                    <pre class="mb-0 text-light">EJERCICIO,MERCADO,NEMO,FEC_PAGO,SEC_EVE,DESCRIPCION,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28,F29,F30
+2024,RV,COPEC,30-12-2025,0123456789,DIVIDENDO U$S 2.38,0.5000,0.0000,0.0000,0.5000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RV,CMPC,15-01-2025,0123456790,DIVIDENDO DEFINITIVO,0.7500,0.0000,0.0000,0.2500,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RF,BONO123,20-02-2025,0123456791,PAGO INTERES,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000</pre>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-success" onclick="descargarEjemplo()">
+                        <i class="bi bi-download"></i> Descargar Archivo de Ejemplo
+                    </button>
+                    <button class="btn btn-outline-secondary" onclick="copiarEjemplo()">
+                        <i class="bi bi-clipboard"></i> Copiar Ejemplo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapeo con Base de Datos -->
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-database"></i> Correspondencia con Base de Datos
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Campo CSV</th>
+                                <th>Campo BD</th>
+                                <th>Descripción</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>EJERCICIO</code></td>
+                                <td><code>ejercicio</code></td>
+                                <td>Año fiscal (2000-2100)</td>
+                                <td>2024</td>
+                            </tr>
+                            <tr>
+                                <td><code>MERCADO</code></td>
+                                <td><code>mercado</code></td>
+                                <td>RV (Renta Variable), RF (Renta Fija), OT (Otros)</td>
+                                <td>RV</td>
+                            </tr>
+                            <tr>
+                                <td><code>NEMO</code></td>
+                                <td><code>instrumento</code></td>
+                                <td>Código del instrumento financiero</td>
+                                <td>COPEC</td>
+                            </tr>
+                            <tr>
+                                <td><code>FEC_PAGO</code></td>
+                                <td><code>fecha_pago</code></td>
+                                <td>Fecha de pago (DD-MM-YYYY)</td>
+                                <td>30-12-2025</td>
+                            </tr>
+                            <tr>
+                                <td><code>SEC_EVE</code></td>
+                                <td><code>secuencia</code></td>
+                                <td>Número de secuencia del evento</td>
+                                <td>0123456789</td>
+                            </tr>
+                            <tr>
+                                <td><code>DESCRIPCION</code></td>
+                                <td><code>descripcion</code></td>
+                                <td>Descripción del evento</td>
+                                <td>DIVIDENDO U$S 2.38</td>
+                            </tr>
+                            <tr>
+                                <td><code>F8-F30</code></td>
+                                <td><code>Factor (nombre, valor)</code></td>
+                                <td>Factores tributarios (suma debe ser ≤ 1.0)</td>
+                                <td>0.5000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información adicional -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary mb-3">
+                            <i class="bi bi-info-circle"></i> Notas Importantes
+                        </h6>
+                        <ul class="small mb-0">
+                            <li>Todos los campos marcados con <i class="bi bi-check-circle text-success"></i> son obligatorios</li>
+                            <li>Los campos tipo NUMBER deben contener solo números</li>
+                            <li>Los campos tipo STRING pueden contener texto alfanumérico</li>
+                            <li>Respetar el largo máximo de cada campo</li>
+                            <li>Los decimales se indican con punto (.) no con coma (,)</li>
+                            <li><strong>La suma de factores F8-F19 NO debe exceder 1.0</strong></li>
+                            <li>Los factores F20-F30 son opcionales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary mb-3">
+                            <i class="bi bi-file-earmark-excel"></i> Formatos Soportados
+                        </h6>
+                        <ul class="small mb-0">
+                            <li><strong>Excel:</strong> .xlsx, .xls</li>
+                            <li><strong>CSV:</strong> .csv (separado por comas)</li>
+                            <li><strong>Codificación:</strong> UTF-8</li>
+                            <li><strong>Tamaño máximo:</strong> 10 MB</li>
+                            <li><strong>Primera fila:</strong> Debe contener los nombres de las columnas</li>
+                            <li><strong>Separador decimal:</strong> Punto (.)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-4 mt-5">
+        <div class="container">
+            <ul class="nav justify-content-center mb-2">
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.nuam.com/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="https://www.bolsadesantiago.com/mercado_en_vivo">Bolsa en vivo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary" href="tel:+562 2399 3000">Contacto</a>
+                </li>
+            </ul>
+            <p class="text-center text-muted small mb-0">© 2024 NUAM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'Prototipo/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Prototipo/js/formato_archivo.js' %}"></script>
+
+    <script>
+        // Función para descargar archivo de ejemplo
+        function descargarEjemplo() {
+            const csvContent = `EJERCICIO,MERCADO,NEMO,FEC_PAGO,SEC_EVE,DESCRIPCION,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28,F29,F30
+2024,RV,COPEC,30-12-2025,0123456789,DIVIDENDO U$S 2.38,0.5000,0.0000,0.0000,0.5000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RV,CMPC,15-01-2025,0123456790,DIVIDENDO DEFINITIVO,0.7500,0.0000,0.0000,0.2500,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RF,BONO123,20-02-2025,0123456791,PAGO INTERES,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000`;
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'ejemplo_carga_nuam.csv');
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('✅ Archivo de ejemplo descargado correctamente');
+        }
+        
+        // Función para copiar el ejemplo al portapapeles
+        function copiarEjemplo() {
+            const csvContent = `EJERCICIO,MERCADO,NEMO,FEC_PAGO,SEC_EVE,DESCRIPCION,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28,F29,F30
+2024,RV,COPEC,30-12-2025,0123456789,DIVIDENDO U$S 2.38,0.5000,0.0000,0.0000,0.5000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RV,CMPC,15-01-2025,0123456790,DIVIDENDO DEFINITIVO,0.7500,0.0000,0.0000,0.2500,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+2024,RF,BONO123,20-02-2025,0123456791,PAGO INTERES,0.0000,0.0000,1.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000`;
+            
+            navigator.clipboard.writeText(csvContent).then(() => {
+                alert('✅ Ejemplo copiado al portapapeles. Puedes pegarlo en Excel o un editor de texto.');
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                alert('❌ No se pudo copiar al portapapeles');
+            });
+        }
+    </script>
